@@ -62,7 +62,7 @@ function page($title){
     <body>
         <nav>
             <a href="../index.php">Dashboard</a>
-            <a href="../staff-planner/planner.php">Staff planner</a>
+            <a href="../staff_planner/planner.php">Staff planner</a>
             <a href="../timesheets/timesheets.php">Timesheets</a>
             <a href="../authentication/logout.php">Logout</a>
         </nav>

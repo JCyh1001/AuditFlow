@@ -436,14 +436,12 @@ function e($value) {
             <span class="coming-soon">Soon</span>
         </a>
 
-        <a href="#">
+        <a href="staff_planner/planner.php"> 
             ♙ Staff Planning
-            <span class="coming-soon">Soon</span>
         </a>
 
-        <a href="#">
+        <a href="timesheets/timesheets.php">
             ◷ Timesheets
-            <span class="coming-soon">Soon</span>
         </a>
 
         <a href="#">
