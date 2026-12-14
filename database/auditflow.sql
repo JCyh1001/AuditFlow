@@ -118,3 +118,252 @@ CREATE TABLE tax_deadlines (
     FOREIGN KEY (engagement_id) REFERENCES engagements(engagement_id),
     FOREIGN KEY (responsible_staff_id) REFERENCES staff(staff_id)
 );
+-- STAFF DATA
+INSERT INTO staff
+(full_name, email, position, weekly_capacity, status)
+VALUES
+('Daniel Tan', 'daniel@auditflow.com', 'Partner', 40, 'Active'),
+('Sarah Lim', 'sarah@auditflow.com', 'Manager', 40, 'Active'),
+('Jason Lee', 'jason@auditflow.com', 'Senior Auditor', 40, 'Active'),
+('Emily Wong', 'emily@auditflow.com', 'Tax Assistant', 40, 'Active');
+
+-- ==========================================
+-- CLIENT DEMO DATA
+-- ==========================================
+
+INSERT INTO clients
+(company_name, registration_no, email, phone, address)
+VALUES
+(
+    'Meranti Components Sdn. Bhd.',
+    '202601001001',
+    'admin@meranti.test',
+    '0123456789',
+    'Johor Bahru, Johor'
+);
+
+-- ==========================================
+-- LEAD DEMO DATA
+-- ==========================================
+
+INSERT INTO leads
+(company_name, contact_person, email, phone, status)
+VALUES
+(
+    'ABC Manufacturing Sdn. Bhd.',
+    'Alex Tan',
+    'alex@abc.test',
+    '0123456788',
+    'New'
+);
+-- ==========================================
+-- ENGAGEMENT DEMO DATA
+-- ==========================================
+
+INSERT INTO engagements
+(client_id, engagement_name, engagement_type, manager_id,
+ start_date, end_date, budgeted_hours, status)
+
+SELECT
+    c.client_id,
+    'Meranti Annual Audit 2026',
+    'Audit',
+    s.staff_id,
+    '2026-12-14',
+    '2027-03-31',
+    120,
+    'In Progress'
+FROM clients c
+CROSS JOIN staff s
+WHERE c.company_name = 'Meranti Components Sdn. Bhd.'
+AND c.registration_no = '202601001001'
+AND s.full_name = 'Sarah Lim';
+
+INSERT INTO engagements
+(client_id, engagement_name, engagement_type, manager_id,
+ start_date, end_date, budgeted_hours, status)
+
+SELECT
+    c.client_id,
+    'Meranti Tax Compliance 2026',
+    'Tax',
+    s.staff_id,
+    '2026-12-14',
+    '2027-03-31',
+    80,
+    'Planning'
+FROM clients c
+CROSS JOIN staff s
+WHERE c.company_name = 'Meranti Components Sdn. Bhd.'
+AND c.registration_no = '202601001001'
+AND s.full_name = 'Sarah Lim';
+
+-- ==========================================
+-- ALLOCATION DEMO DATA
+-- ==========================================
+
+-- Jason Lee: 32 hours for Annual Audit
+INSERT INTO allocations
+(engagement_id, staff_id, week_start, allocated_hours)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    '2026-12-14',
+    32
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Annual Audit 2026'
+AND s.full_name = 'Jason Lee';
+
+
+-- Jason Lee: 16 hours for Tax Compliance
+INSERT INTO allocations
+(engagement_id, staff_id, week_start, allocated_hours)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    '2026-12-14',
+    16
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Tax Compliance 2026'
+AND s.full_name = 'Jason Lee';
+
+-- ==========================================
+-- TAX DEADLINE DEMO DATA
+-- ==========================================
+
+-- Upcoming Tax Deadline
+INSERT INTO tax_deadlines
+(client_id, engagement_id, deadline_name, due_date,
+ responsible_staff_id, status)
+
+SELECT
+    c.client_id,
+    e.engagement_id,
+    'Annual Tax Filing',
+    '2027-01-15',
+    s.staff_id,
+    'Upcoming'
+
+FROM clients c
+JOIN engagements e ON e.client_id = c.client_id
+CROSS JOIN staff s
+
+WHERE c.registration_no = '202601001001'
+AND e.engagement_name = 'Meranti Tax Compliance 2026'
+AND s.full_name = 'Emily Wong';
+
+
+-- Overdue Tax Deadline
+INSERT INTO tax_deadlines
+(client_id, engagement_id, deadline_name, due_date,
+ responsible_staff_id, status)
+
+SELECT
+    c.client_id,
+    e.engagement_id,
+    'Previous Tax Submission',
+    '2026-12-01',
+    s.staff_id,
+    'Overdue'
+
+FROM clients c
+JOIN engagements e ON e.client_id = c.client_id
+CROSS JOIN staff s
+
+WHERE c.registration_no = '202601001001'
+AND e.engagement_name = 'Meranti Tax Compliance 2026'
+AND s.full_name = 'Emily Wong';
+
+-- ==========================================
+-- TIMESHEET DEMO DATA
+-- ==========================================
+
+-- Jason Lee: Submitted Timesheet
+INSERT INTO timesheets
+(engagement_id, staff_id, work_date, hours,
+ description, status, submitted_at)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    '2026-12-14',
+    6,
+    'Audit documentation and financial statement review',
+    'Submitted',
+    NOW()
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Annual Audit 2026'
+AND s.full_name = 'Jason Lee';
+
+
+-- Emily Wong: Draft Timesheet
+INSERT INTO timesheets
+(engagement_id, staff_id, work_date, hours,
+ description, status)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    '2026-12-14',
+    4,
+    'Tax document preparation',
+    'Draft'
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Tax Compliance 2026'
+AND s.full_name = 'Emily Wong';
+
+-- ==========================================
+-- ENGAGEMENT STAFF DEMO DATA
+-- ==========================================
+
+-- Annual Audit Team
+INSERT INTO engagement_staff
+(engagement_id, staff_id, assigned_role)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    CASE
+        WHEN s.full_name = 'Sarah Lim' THEN 'Manager'
+        WHEN s.full_name = 'Jason Lee' THEN 'Senior Auditor'
+    END
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Annual Audit 2026'
+AND s.full_name IN ('Sarah Lim', 'Jason Lee');
+
+
+-- Tax Compliance Team
+INSERT INTO engagement_staff
+(engagement_id, staff_id, assigned_role)
+
+SELECT
+    e.engagement_id,
+    s.staff_id,
+    CASE
+        WHEN s.full_name = 'Sarah Lim' THEN 'Manager'
+        WHEN s.full_name = 'Emily Wong' THEN 'Tax Assistant'
+    END
+
+FROM engagements e
+CROSS JOIN staff s
+
+WHERE e.engagement_name = 'Meranti Tax Compliance 2026'
+AND s.full_name IN ('Sarah Lim', 'Emily Wong');
+
