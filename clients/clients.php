@@ -1,4 +1,6 @@
 <?php
+require_once "../authentication/auth.php";
+requireRole(["Partner", "Manager"]);
 require_once "../config/database.php";
 
 // Search function

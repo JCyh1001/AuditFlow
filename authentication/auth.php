@@ -18,10 +18,38 @@ function requireRole($allowedRoles) {
 
     requireLogin();
 
-    if (!in_array($_SESSION["role"], $allowedRoles, true)) {
+    if (!in_array($_SESSION["role"] ?? "", (array)$allowedRoles, true)) {
+
         http_response_code(403);
-        exit("Access Denied. You do not have permission.");
+
+        exit("
+            <h1>403 - Access Denied</h1>
+            <p>You do not have permission to access this page.</p>
+            <a href='/AuditFlow/index.php'>Back to Dashboard</a>
+        ");
     }
+}
+
+// Get current user role
+function currentRole() {
+
+    return $_SESSION["role"] ?? null;
+}
+
+// Get current user ID
+function currentUserId() {
+
+    return $_SESSION["user_id"] ?? null;
+}
+
+// Check whether user has permission
+function hasRole($roles) {
+
+    return in_array(
+        currentRole(),
+        (array)$roles,
+        true
+    );
 }
 
 ?>
