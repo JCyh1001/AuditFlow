@@ -38,7 +38,7 @@ $recentLeads = $conn->query("
     LIMIT 5
 ");
 
-// Secure output
+// Secure Output
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
@@ -63,54 +63,73 @@ function e($value) {
             padding: 0;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #172b4d;
+        :root {
+            --primary: #3157d5;
+            --sidebar: #172b4d;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --text: #24324a;
+            --muted: #8491a5;
+            --border: #e8edf3;
         }
 
-        /* Sidebar */
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
 
         .sidebar {
-            width: 240px;
-            height: 100vh;
-            background: #172b4d;
-            color: white;
             position: fixed;
-            left: 0;
             top: 0;
-            padding: 30px 20px;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 27px 18px;
+            background: var(--sidebar);
+            color: white;
             overflow-y: auto;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 8px;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
         }
 
         .logo-sub {
             color: #aebbd0;
-            font-size: 12px;
-            margin-bottom: 40px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 32px;
         }
 
         .menu-title {
             color: #9eacc2;
-            font-size: 11px;
-            margin: 25px 10px 12px;
-            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 700;
             letter-spacing: 1px;
+            margin: 22px 10px 10px;
+            text-transform: uppercase;
         }
 
         .menu a {
-            display: block;
-            color: #dce5f2;
+            display: flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 10px 13px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            color: #c4cede;
+            font-size: 13px;
+            font-weight: 600;
             text-decoration: none;
-            padding: 13px 14px;
-            border-radius: 8px;
-            margin-bottom: 6px;
-            font-size: 14px;
+            transition: 0.2s;
         }
 
         .menu a:hover,
@@ -119,31 +138,49 @@ function e($value) {
             color: white;
         }
 
-        /* Main Content */
-
-        .main {
-            margin-left: 240px;
-            padding: 35px;
+        .coming-soon {
+            margin-left: auto;
+            font-size: 9px;
+            background: #334966;
+            color: #dce5f2;
+            padding: 4px 6px;
+            border-radius: 5px;
         }
 
-        /* Topbar */
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 245px;
+            min-height: 100vh;
+            padding: 27px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================
+           TOPBAR
+        ========================= */
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 35px;
-            gap: 15px;
+            gap: 20px;
+            margin-bottom: 25px;
         }
 
         .topbar h1 {
-            font-size: 27px;
-            margin-bottom: 7px;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 6px;
         }
 
         .subtitle {
-            color: #718096;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .user-info {
@@ -157,103 +194,132 @@ function e($value) {
         }
 
         .user-name {
-            font-size: 14px;
-            font-weight: bold;
-            color: #172b4d;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .user-role {
-            font-size: 12px;
-            color: #718096;
+            font-size: 11px;
+            color: var(--muted);
             margin-top: 4px;
         }
 
         .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 0 16px;
             background: #dc2626;
             color: white;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
             text-decoration: none;
-            padding: 11px 17px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            transition: 0.2s;
             white-space: nowrap;
+            transition: 0.2s;
         }
 
         .logout-btn:hover {
             background: #b91c1c;
         }
 
-        /* Statistics */
+        /* =========================
+           STATISTICS
+        ========================= */
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
         }
 
         .stat-card {
+            min-height: 125px;
+            padding: 19px 20px;
             background: white;
-            padding: 24px;
-            border-radius: 13px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
         }
 
         .stat-label {
-            color: #718096;
-            font-size: 13px;
-            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 13px;
         }
 
         .stat-number {
-            font-size: 32px;
-            font-weight: bold;
-            color: #172b4d;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--text);
         }
 
         .stat-note {
-            color: #8a97aa;
-            font-size: 12px;
-            margin-top: 8px;
+            font-size: 11px;
+            color: #9aa5b5;
+            margin-top: 6px;
         }
 
-        /* Content Cards */
+        /* =========================
+           CONTENT GRID
+        ========================= */
 
         .content-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 22px;
+            grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+            gap: 18px;
+            align-items: start;
         }
 
         .card {
-            background: white;
-            padding: 25px;
-            border-radius: 13px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-            margin-bottom: 22px;
             min-width: 0;
+            padding: 21px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.025);
         }
 
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
+            gap: 10px;
+            margin-bottom: 17px;
         }
 
         .card-header h2 {
-            font-size: 18px;
+            font-size: 16px;
+            font-weight: 700;
         }
 
         .view-link {
-            color: #2563eb;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
             text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
+            white-space: nowrap;
         }
 
-        /* Table */
+        .view-link:hover {
+            color: #2445b5;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
@@ -261,31 +327,44 @@ function e($value) {
         }
 
         th {
-            text-align: left;
-            color: #8491a5;
-            font-size: 12px;
             padding: 12px 10px;
-            border-bottom: 1px solid #edf0f5;
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
         }
 
         td {
-            padding: 15px 10px;
-            font-size: 13px;
-            border-bottom: 1px solid #f0f2f6;
+            padding: 13px 10px;
+            font-size: 12px;
+            color: #46536c;
+            border-bottom: 1px solid #edf0f4;
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
+        tr:hover td {
+            background: #fafbfc;
+        }
+
+        /* =========================
+           STATUS BADGE
+        ========================= */
+
         .badge {
             display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            background: #e8f0ff;
-            color: #2563eb;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #edf2ff;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .badge.converted {
@@ -298,64 +377,88 @@ function e($value) {
             color: #b91c1c;
         }
 
-        /* Quick Actions */
+        /* =========================
+           QUICK ACTIONS
+        ========================= */
 
         .quick-action {
             display: block;
-            padding: 15px;
-            border: 1px solid #edf0f5;
-            border-radius: 9px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
             text-decoration: none;
-            color: #172b4d;
-            margin-bottom: 12px;
             transition: 0.2s;
         }
 
         .quick-action:hover {
-            border-color: #2563eb;
-            background: #f7faff;
+            background: #f8faff;
+            border-color: var(--primary);
         }
 
         .quick-action strong {
             display: block;
-            font-size: 14px;
+            font-size: 12px;
             margin-bottom: 5px;
         }
 
         .quick-action span {
-            color: #8491a5;
-            font-size: 12px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
         }
 
-        .coming-soon {
-            display: inline-block;
-            font-size: 10px;
-            background: #f1f5f9;
-            color: #64748b;
-            padding: 4px 7px;
-            border-radius: 10px;
-            margin-left: 5px;
-        }
+        /* =========================
+           EMPTY STATE
+        ========================= */
 
         .empty {
             text-align: center;
-            color: #8491a5;
+            color: var(--muted);
             padding: 25px;
         }
 
+        /* =========================
+           FOOTER
+        ========================= */
+
         .footer {
+            margin-top: auto;
+            padding-top: 25px;
             text-align: center;
             color: #9aa5b5;
-            font-size: 12px;
-            margin-top: 25px;
+            font-size: 11px;
         }
 
-        /* Responsive */
+        /* =========================
+           RESPONSIVE
+        ========================= */
 
-        @media (max-width: 1000px) {
+        @media (max-width: 1200px) {
+
+            .main {
+                padding: 25px;
+            }
 
             .stats {
-                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+            }
+
+        }
+
+        @media (max-width: 950px) {
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .content-grid {
@@ -367,14 +470,14 @@ function e($value) {
         @media (max-width: 700px) {
 
             .sidebar {
+                position: relative;
                 width: 100%;
                 height: auto;
-                position: relative;
             }
 
             .main {
                 margin-left: 0;
-                padding: 20px;
+                padding: 20px 15px;
             }
 
             .topbar {
@@ -387,12 +490,12 @@ function e($value) {
                 justify-content: space-between;
             }
 
-            .stats {
-                grid-template-columns: 1fr 1fr;
-            }
+        }
 
-            .table-wrapper {
-                overflow-x: auto;
+        @media (max-width: 420px) {
+
+            .stats {
+                grid-template-columns: 1fr;
             }
 
         }
@@ -403,7 +506,9 @@ function e($value) {
 
 <body>
 
-<!-- Sidebar -->
+<!-- =========================
+     SIDEBAR
+========================= -->
 
 <div class="sidebar">
 
@@ -436,7 +541,7 @@ function e($value) {
             <span class="coming-soon">Soon</span>
         </a>
 
-        <a href="staff_planner/planner.php"> 
+        <a href="staff_planner/planner.php">
             ♙ Staff Planning
         </a>
 
@@ -454,11 +559,13 @@ function e($value) {
 </div>
 
 
-<!-- Main Dashboard -->
+<!-- =========================
+     MAIN DASHBOARD
+========================= -->
 
 <div class="main">
 
-    <!-- Topbar -->
+    <!-- TOPBAR -->
 
     <div class="topbar">
 
@@ -500,7 +607,7 @@ function e($value) {
     </div>
 
 
-    <!-- Statistics -->
+    <!-- STATISTICS -->
 
     <div class="stats">
 
@@ -566,7 +673,7 @@ function e($value) {
             </div>
 
             <div class="stat-note">
-                Available team members
+                Active team members
             </div>
 
         </div>
@@ -574,9 +681,11 @@ function e($value) {
     </div>
 
 
-    <!-- Recent Leads and Quick Actions -->
+    <!-- RECENT LEADS AND QUICK ACTIONS -->
 
     <div class="content-grid">
+
+        <!-- RECENT LEADS -->
 
         <div class="card">
 
@@ -678,7 +787,7 @@ function e($value) {
         </div>
 
 
-        <!-- Quick Actions -->
+        <!-- QUICK ACTIONS -->
 
         <div class="card">
 
@@ -726,7 +835,7 @@ function e($value) {
     </div>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
 
     <div class="footer">
 
