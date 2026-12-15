@@ -548,7 +548,7 @@ function e($value) {
             ◷ Timesheets
         </a>
 
-        <a href="tax_deadlines/tax_deadlines.php">
+        <a href="tax_deadlines/index.php">
             ▣ Tax Deadlines
             <span class="coming-soon">Soon</span>
         </a>
