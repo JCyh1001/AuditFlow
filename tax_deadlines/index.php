@@ -52,76 +52,145 @@ $completed = $conn->query("
 
 page_header('Tax Deadlines');
 
-if (!empty($_SESSION['deadline_message'])):
-
 ?>
 
-<div class="notice <?= h($_SESSION['deadline_message_type'] ?? 'success') ?>">
+<div class="leads-page-header">
 
-    <?= h($_SESSION['deadline_message']) ?>
+    <div class="leads-header-left">
 
-</div>
+        <div class="leads-heading">
+            <h2>Tax Deadline Management</h2>
 
-<?php
+            <p>
+                Monitor tax milestones, due dates and completion status.
+            </p>
+        </div>
 
-unset($_SESSION['deadline_message']);
-unset($_SESSION['deadline_message_type']);
-
-endif;
-
-?>
-
-<div class="cards">
-
-    <div class="card">
-        <div class="metric-label">Total Deadlines</div>
-        <div class="metric-value"><?= (int)$total ?></div>
     </div>
 
-    <div class="card">
-        <div class="metric-label">Upcoming</div>
-        <div class="metric-value"><?= (int)$upcoming ?></div>
-    </div>
+    <div class="leads-header-right">
 
-    <div class="card">
-        <div class="metric-label">Overdue</div>
-        <div class="metric-value"><?= (int)$overdue ?></div>
-    </div>
+        <div class="leads-navigation-buttons">
 
-    <div class="card">
-        <div class="metric-label">Completed</div>
-        <div class="metric-value"><?= (int)$completed ?></div>
-    </div>
-
-</div>
-
-<section class="panel">
-
-    <div class="panel-head">
-
-        <h2>Deadline Register</h2>
-
-        <div class="actions">
-
-            <a href="add_deadline.php" class="btn">
-                + Add Deadline
+            <a href="rules.php" class="btn btn-secondary">
+                CP204 Rules
             </a>
 
-            <a href="rules.php" class="btn btn-light">
-                CP204 Rules
+            <a href="add_deadline.php" class="btn btn-primary">
+                + Add Deadline
             </a>
 
         </div>
 
     </div>
 
-    <div class="table-wrap">
+</div>
 
-        <table>
+<?php if (!empty($_SESSION['deadline_message'])): ?>
+
+    <div class="deadline-notice <?= h($_SESSION['deadline_message_type'] ?? 'success') ?>">
+
+        <?= h($_SESSION['deadline_message']) ?>
+
+    </div>
+
+    <?php
+
+    unset($_SESSION['deadline_message']);
+    unset($_SESSION['deadline_message_type']);
+
+    ?>
+
+<?php endif; ?>
+
+
+<div class="deadline-summary-grid">
+
+    <div class="deadline-summary-card">
+
+        <div class="deadline-summary-label">
+            Total Deadlines
+        </div>
+
+        <div class="deadline-summary-value">
+            <?= (int)$total ?>
+        </div>
+
+    </div>
+
+
+    <div class="deadline-summary-card">
+
+        <div class="deadline-summary-label">
+            Upcoming
+        </div>
+
+        <div class="deadline-summary-value">
+            <?= (int)$upcoming ?>
+        </div>
+
+    </div>
+
+
+    <div class="deadline-summary-card">
+
+        <div class="deadline-summary-label">
+            Overdue
+        </div>
+
+        <div class="deadline-summary-value">
+            <?= (int)$overdue ?>
+        </div>
+
+    </div>
+
+
+    <div class="deadline-summary-card">
+
+        <div class="deadline-summary-label">
+            Completed
+        </div>
+
+        <div class="deadline-summary-value">
+            <?= (int)$completed ?>
+        </div>
+
+    </div>
+
+</div>
+
+
+<section class="leads-card">
+
+    <div class="leads-card-header">
+
+        <div>
+
+            <h2>Deadline Register</h2>
+
+            <p>
+                View and manage all recorded tax deadlines.
+            </p>
+
+        </div>
+
+        <div class="leads-record-label">
+
+            <?= (int)$total ?> Records
+
+        </div>
+
+    </div>
+
+
+    <div class="leads-table-wrapper">
+
+        <table class="leads-table">
 
             <thead>
 
                 <tr>
+
                     <th>Client</th>
                     <th>Milestone</th>
                     <th>Engagement</th>
@@ -129,6 +198,7 @@ endif;
                     <th>Assigned Staff</th>
                     <th>Status</th>
                     <th>Actions</th>
+
                 </tr>
 
             </thead>
@@ -141,31 +211,43 @@ endif;
 
                     <tr>
 
-                        <td><?= h($row['company_name']) ?></td>
+                        <td>
+                            <?= h($row['company_name']) ?>
+                        </td>
 
-                        <td><?= h($row['milestone_type']) ?></td>
+                        <td>
+                            <?= h($row['milestone_type']) ?>
+                        </td>
 
-                        <td><?= h($row['engagement_name'] ?? '-') ?></td>
+                        <td>
+                            <?= h($row['engagement_name'] ?? '-') ?>
+                        </td>
 
-                        <td><?= h($row['due_date']) ?></td>
+                        <td>
+                            <?= h($row['due_date']) ?>
+                        </td>
 
-                        <td><?= h($row['full_name'] ?? 'Unassigned') ?></td>
+                        <td>
+                            <?= h($row['full_name'] ?? 'Unassigned') ?>
+                        </td>
 
                         <td>
 
-                            <span class="badge <?= h($row['status']) ?>">
+                            <span class="deadline-status-badge <?= h(strtolower($row['status'])) ?>">
+
                                 <?= h($row['status']) ?>
+
                             </span>
 
                         </td>
 
                         <td>
 
-                            <div class="actions">
+                            <div class="leads-actions">
 
                                 <a
-                                    class="btn btn-small btn-light"
                                     href="edit_deadline.php?id=<?= (int)$row['deadline_id'] ?>"
+                                    class="btn btn-small btn-secondary"
                                 >
                                     Edit
                                 </a>
@@ -173,8 +255,8 @@ endif;
                                 <?php if ($row['status'] !== 'Completed'): ?>
 
                                     <a
-                                        class="btn btn-small"
                                         href="complete_deadline.php?id=<?= (int)$row['deadline_id'] ?>"
+                                        class="btn btn-small btn-primary"
                                     >
                                         Complete
                                     </a>
@@ -192,9 +274,13 @@ endif;
             <?php else: ?>
 
                 <tr>
-                    <td colspan="7" class="empty">
+
+                    <td colspan="7" class="deadline-empty">
+
                         No deadlines available.
+
                     </td>
+
                 </tr>
 
             <?php endif; ?>
@@ -206,5 +292,6 @@ endif;
     </div>
 
 </section>
+
 
 <?php page_footer(); ?>

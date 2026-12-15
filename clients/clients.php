@@ -1,7 +1,17 @@
 <?php
+
 require_once "../authentication/auth.php";
 requireRole(["Partner", "Manager"]);
 require_once "../config/database.php";
+
+// Logged-in User
+$fullName = $_SESSION["full_name"] ?? "User";
+$role = $_SESSION["role"] ?? "Staff";
+
+// Secure Output
+function clientEscape($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
 
 // Search function
 $search = trim($_GET["search"] ?? "");
@@ -35,315 +45,221 @@ $countResult = $conn->query(
 );
 
 $totalClients = $countResult->fetch_assoc()["total"];
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Clients | AuditFlow</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <title>Clients | AuditFlow</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <link rel="stylesheet" href="../assets/style.css">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f6fb;
-    color: #263445;
-}
-
-.page {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
-}
-
-/* Header */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.header h1 {
-    font-size: 28px;
-    color: #172b4d;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #718096;
-    font-size: 14px;
-}
-
-/* Buttons */
-
-.btn {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: #2563eb;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #1d4ed8;
-}
-
-.btn-secondary {
-    background: #edf1f7;
-    color: #40516a;
-}
-
-.btn-view {
-    background: #e8f0ff;
-    color: #2563eb;
-}
-
-.btn-edit {
-    background: #fff4df;
-    color: #b7791f;
-}
-
-/* Statistics */
-
-.stats-card {
-    background: white;
-    padding: 23px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    margin-bottom: 25px;
-    max-width: 260px;
-}
-
-.stats-label {
-    color: #718096;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.stats-number {
-    font-size: 30px;
-    font-weight: bold;
-    color: #172b4d;
-}
-
-/* Main card */
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
-}
-
-.card-header h2 {
-    font-size: 18px;
-    color: #172b4d;
-}
-
-/* Search */
-
-.search-form {
-    display: flex;
-    gap: 8px;
-}
-
-.search-form input {
-    padding: 10px 13px;
-    border: 1px solid #dce3ec;
-    border-radius: 7px;
-    outline: none;
-    min-width: 230px;
-}
-
-.search-form input:focus {
-    border-color: #3578e5;
-}
-
-/* Table */
-
-.table-wrapper {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 750px;
-}
-
-thead {
-    background: #f5f7fb;
-}
-
-th {
-    padding: 15px;
-    text-align: left;
-    font-size: 13px;
-    color: #64748b;
-}
-
-td {
-    padding: 15px;
-    border-bottom: 1px solid #edf0f5;
-    font-size: 14px;
-}
-
-tbody tr:hover {
-    background: #f9fbff;
-}
-
-.company-name {
-    font-weight: 600;
-    color: #172b4d;
-}
-
-.actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px;
-    color: #718096;
-}
-
-/* Footer */
-
-.footer {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-/* Responsive */
-
-@media (max-width: 600px) {
-
-    .page {
-        margin: 15px auto;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .search-form {
-        width: 100%;
-        flex-direction: column;
-    }
-
-    .search-form input {
-        width: 100%;
-    }
-
-    .stats-card {
-        max-width: 100%;
-    }
-}
-
-</style>
 </head>
 
 <body>
 
-<div class="page">
+<!-- =========================
+     SIDEBAR
+========================= -->
 
-    <!-- Header -->
+<div class="sidebar">
 
-    <div class="header">
+    <div class="logo">AuditFlow</div>
+
+    <div class="logo-sub">
+        Audit & Tax Management System
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="../index.php">
+            ▦ Dashboard
+        </a>
+
+        <a href="leads.php">
+            ♧ Leads
+        </a>
+
+        <a href="clients.php" class="active">
+            ▣ Clients
+        </a>
+
+        <div class="menu-title">Management</div>
+
+        <a href="../engagements/edit_engagement.php">
+            ▤ Engagements
+        </a>
+
+        <a href="../staff_planner/planner.php">
+            ♙ Staff Planning
+        </a>
+
+        <a href="../timesheets/timesheets.php">
+            ◷ Timesheets
+        </a>
+
+        <a href="../tax_deadlines/index.php">
+            ▣ Tax Deadlines
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
 
         <div>
+
             <h1>Clients Management</h1>
-            <p>Dashboard / Clients</p>
+
+            <p class="subtitle">
+                Manage and view all registered clients.
+            </p>
+
+        </div>
+
+        <div class="user-info">
+
+            <div class="user-details">
+
+                <div class="user-name">
+                    <?= clientEscape($fullName) ?>
+                </div>
+
+                <div class="user-role">
+                    <?= clientEscape($role) ?>
+                </div>
+
+            </div>
+
+            <a
+                href="../authentication/logout.php"
+                class="logout-btn"
+                onclick="return confirm('Are you sure you want to logout?');"
+            >
+                Logout
+            </a>
+
         </div>
 
     </div>
 
-    <!-- Statistics -->
 
-    <div class="stats-card">
+    <!-- =========================
+         PAGE ACTIONS
+    ========================= -->
 
-        <div class="stats-label">
-            Total Clients
+    <div class="clients-page-actions">
+
+        <div class="clients-breadcrumb">
+            Dashboard / Clients
         </div>
 
-        <div class="stats-number">
-            <?php echo htmlspecialchars($totalClients); ?>
+        <div class="clients-action-buttons">
+
+            <a href="../index.php" class="clients-btn clients-btn-secondary">
+                ← Dashboard
+            </a>
+
+            <a href="leads.php" class="clients-btn clients-btn-secondary">
+                View Leads →
+            </a>
+
         </div>
 
     </div>
 
-    <!-- Client Table -->
+
+    <!-- =========================
+         STATISTICS
+    ========================= -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Clients
+            </div>
+
+            <div class="stat-number">
+                <?= clientEscape($totalClients) ?>
+            </div>
+
+            <div class="stat-note">
+                Registered clients
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         CLIENT TABLE
+    ========================= -->
 
     <div class="card">
 
         <div class="card-header">
 
-            <h2>All Clients</h2>
+            <div>
 
-            <form method="GET" class="search-form">
+                <h2>All Clients</h2>
 
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Search company or registration no."
-                    value="<?php echo htmlspecialchars($search); ?>"
-                >
+                <p class="clients-table-description">
+                    View and manage registered client information.
+                </p>
 
-                <button type="submit" class="btn btn-primary">
-                    Search
-                </button>
-
-                <?php if ($search !== ""): ?>
-
-                    <a href="clients.php" class="btn btn-secondary">
-                        Reset
-                    </a>
-
-                <?php endif; ?>
-
-            </form>
+            </div>
 
         </div>
+
+
+        <!-- SEARCH -->
+
+        <form method="GET" class="clients-search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search company or registration no."
+                value="<?= clientEscape($search) ?>"
+            >
+
+            <button type="submit" class="clients-btn clients-btn-primary">
+                Search
+            </button>
+
+            <?php if ($search !== ""): ?>
+
+                <a href="clients.php" class="clients-btn clients-btn-secondary">
+                    Reset
+                </a>
+
+            <?php endif; ?>
+
+        </form>
+
+
+        <!-- TABLE -->
 
         <div class="table-wrapper">
 
@@ -363,68 +279,84 @@ tbody tr:hover {
 
                 </thead>
 
+
                 <tbody>
 
                 <?php if ($result && $result->num_rows > 0): ?>
 
                     <?php while ($row = $result->fetch_assoc()): ?>
 
-                    <tr>
+                        <tr>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["client_id"]); ?>
-                        </td>
+                            <td>
+                                <?= clientEscape($row["client_id"]) ?>
+                            </td>
 
-                        <td class="company-name">
-                            <?php echo htmlspecialchars($row["company_name"]); ?>
-                        </td>
+                            <td class="clients-company-name">
+                                <?= clientEscape($row["company_name"]) ?>
+                            </td>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["registration_no"] ?? ""); ?>
-                        </td>
+                            <td>
+                                <?= clientEscape($row["registration_no"] ?? "") ?>
+                            </td>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["email"] ?? ""); ?>
-                        </td>
+                            <td>
+                                <?= clientEscape($row["email"] ?? "") ?>
+                            </td>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["phone"] ?? ""); ?>
-                        </td>
+                            <td>
+                                <?= clientEscape($row["phone"] ?? "") ?>
+                            </td>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["created_at"] ?? ""); ?>
-                        </td>
+                            <td>
+                                <?= clientEscape($row["created_at"] ?? "") ?>
+                            </td>
 
-                        <td>
+                            <td>
 
-                            <div class="actions">
+                                <div class="clients-row-actions">
 
-                                <a
-                                    href="view_client.php?id=<?php echo $row['client_id']; ?>"
-                                    class="btn btn-view">
-                                    View
-                                </a>
+                                    <a
+                                        href="view_client.php?id=<?= urlencode($row['client_id']) ?>"
+                                        class="clients-btn clients-btn-view"
+                                    >
+                                        View
+                                    </a>
 
-                                <a
-                                    href="edit_client.php?id=<?php echo $row['client_id']; ?>"
-                                    class="btn btn-edit">
-                                    Edit
-                                </a>
+                                    <a
+                                        href="edit_client.php?id=<?= urlencode($row['client_id']) ?>"
+                                        class="clients-btn clients-btn-edit"
+                                    >
+                                        Edit
+                                    </a>
 
-                            </div>
+                                </div>
 
-                        </td>
+                            </td>
 
-                    </tr>
+                        </tr>
 
                     <?php endwhile; ?>
 
                 <?php else: ?>
 
                     <tr>
+
                         <td colspan="7" class="empty">
-                            No clients found.
+
+                            <?php if ($search !== ""): ?>
+
+                                No clients found matching
+                                "<?= clientEscape($search) ?>".
+
+                            <?php else: ?>
+
+                                No clients available yet.
+
+                            <?php endif; ?>
+
                         </td>
+
                     </tr>
 
                 <?php endif; ?>
@@ -437,17 +369,14 @@ tbody tr:hover {
 
     </div>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
 
     <div class="footer">
 
-        <a href="../index.php" class="btn btn-secondary">
-            ← Dashboard
-        </a>
+        AuditFlow © <?= date("Y") ?>
 
-        <a href="leads.php" class="btn btn-secondary">
-            View Leads
-        </a>
+        | Audit & Tax Management System
 
     </div>
 

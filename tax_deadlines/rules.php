@@ -12,75 +12,179 @@ page_header('CP204 Prototype Rules');
 
 ?>
 
-<section class="panel">
+<div class="leads-page-header">
 
-    <div class="panel-head">
+    <div class="leads-header-left">
 
-        <h2>Configured Rules</h2>
+        <div class="leads-heading">
+            <h2>CP204 Rules</h2>
+            <p>View the configured tax milestone rules used by AuditFlow.</p>
+        </div>
 
-        <a href="index.php" class="btn btn-light">
+    </div>
+
+    <div class="leads-header-right">
+
+        <a href="index.php" class="btn btn-secondary">
             Back to Deadlines
         </a>
 
     </div>
 
-    <p class="muted">
-        These rules are demonstration configurations for the AuditFlow prototype only.
-        They are not official tax filing guidance.
+</div>
+
+
+<div class="rules-information">
+
+    <div class="rules-information-title">
+        Prototype Configuration
+    </div>
+
+    <p>
+        These rules are demonstration configurations for the AuditFlow
+        prototype only. They are not official tax filing guidance.
     </p>
 
-    <div class="rule-grid">
+</div>
 
-        <?php if ($rules && $rules->num_rows > 0): ?>
 
-            <?php while ($r = $rules->fetch_assoc()): ?>
+<div class="rules-section-heading">
 
-                <div class="rule-card">
+    <div>
+        <h2>Configured Rules</h2>
+        <p>Review each configured milestone and its reminder settings.</p>
+    </div>
 
-                    <strong>
+    <span class="rules-count">
+        <?= $rules ? (int)$rules->num_rows : 0 ?> Rules
+    </span>
+
+</div>
+
+
+<div class="rules-grid">
+
+    <?php if ($rules && $rules->num_rows > 0): ?>
+
+        <?php $ruleNumber = 1; ?>
+
+        <?php while ($r = $rules->fetch_assoc()): ?>
+
+            <div class="rules-large-card">
+
+                <div class="rules-card-top">
+
+                    <span class="rules-card-number">
+                        RULE <?= str_pad($ruleNumber, 2, '0', STR_PAD_LEFT) ?>
+                    </span>
+
+                    <span class="rules-card-code">
                         <?= h($r['rule_code']) ?>
-                        —
+                    </span>
+
+                </div>
+
+
+                <div class="rules-card-title">
+
+                    <h3>
                         <?= h($r['milestone_name']) ?>
-                    </strong>
+                    </h3>
 
-                    <p class="muted">
-                        Offset:
-                        <?= (int)$r['offset_months'] ?> months,
-                        <?= (int)$r['offset_days'] ?> days
-                    </p>
+                </div>
 
-                    <p class="muted">
-                        Reminder:
-                        <?= (int)$r['reminder_lead_days'] ?> days
-                    </p>
 
-                    <p class="muted">
+                <div class="rules-card-divider"></div>
+
+
+                <div class="rules-detail-grid">
+
+                    <div class="rules-detail-item">
+
+                        <span class="rules-detail-label">
+                            Offset Months
+                        </span>
+
+                        <strong>
+                            <?= (int)$r['offset_months'] ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="rules-detail-item">
+
+                        <span class="rules-detail-label">
+                            Offset Days
+                        </span>
+
+                        <strong>
+                            <?= (int)$r['offset_days'] ?>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="rules-detail-item rules-reminder-item">
+
+                        <span class="rules-detail-label">
+                            Reminder Before Due Date
+                        </span>
+
+                        <strong>
+                            <?= (int)$r['reminder_lead_days'] ?> Days
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rules-card-note">
+
+                    <span class="rules-note-label">
+                        Rule Disclaimer
+                    </span>
+
+                    <p>
                         <?= h($r['disclaimer_note']) ?>
                     </p>
 
                 </div>
 
-            <?php endwhile; ?>
+            </div>
 
-        <?php else: ?>
+            <?php $ruleNumber++; ?>
 
-            <p class="empty">No rules configured.</p>
+        <?php endwhile; ?>
 
-        <?php endif; ?>
+    <?php else: ?>
+
+        <div class="rules-empty">
+            No rules configured.
+        </div>
+
+    <?php endif; ?>
+
+</div>
+
+
+<section class="leads-card rules-generate-section">
+
+    <div class="leads-card-header">
+
+        <div>
+            <h2>Generate Deadlines</h2>
+
+            <p>
+                Generate prototype deadlines using the configured rules.
+            </p>
+        </div>
 
     </div>
 
-</section>
 
-<section class="panel">
-
-    <h2>Generate Deadlines</h2>
-
-    <p class="muted">
-        Generate prototype deadlines using configured rules.
-    </p>
-
-    <form method="POST" action="generate_deadlines.php" class="form-grid">
+    <form method="POST" action="generate_deadlines.php" class="rules-generate-form">
 
         <div class="field">
 
@@ -110,13 +214,19 @@ page_header('CP204 Prototype Rules');
 
         </div>
 
+
         <div class="field">
 
             <label>Commencement Date</label>
 
-            <input type="date" name="commencement_date" required>
+            <input
+                type="date"
+                name="commencement_date"
+                required
+            >
 
         </div>
+
 
         <div class="field">
 
@@ -147,9 +257,10 @@ page_header('CP204 Prototype Rules');
 
         </div>
 
-        <div class="field full">
 
-            <button class="btn">
+        <div class="rules-generate-action">
+
+            <button type="submit" class="btn btn-primary">
                 Generate Deadlines
             </button>
 
@@ -158,5 +269,6 @@ page_header('CP204 Prototype Rules');
     </form>
 
 </section>
+
 
 <?php page_footer(); ?>

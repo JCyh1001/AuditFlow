@@ -1,281 +1,258 @@
 <?php
-require_once "../authentication/auth.php";
+
+require_once __DIR__ . "/../authentication/auth.php";
 requireRole(["Partner", "Manager"]);
-require_once "../config/database.php";
+
+require_once __DIR__ . "/../config/database.php";
 
 // Get all leads
 $result = $conn->query(
     "SELECT * FROM leads ORDER BY lead_id DESC"
 );
+
+// User Information
+$fullName = $_SESSION["full_name"] ?? "User";
+$role = $_SESSION["role"] ?? "Staff";
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Leads | AuditFlow</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <title>Leads | AuditFlow</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <link rel="stylesheet" href="../assets/style.css?v=3">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f6fb;
-    color: #263445;
-}
-
-.page {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
-}
-
-/* Header */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.header h1 {
-    font-size: 28px;
-    color: #172b4d;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #718096;
-    font-size: 14px;
-}
-
-/* Buttons */
-
-.btn {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: #2563eb;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #1d4ed8;
-}
-
-.btn-secondary {
-    background: #edf1f7;
-    color: #40516a;
-}
-
-.btn-secondary:hover {
-    background: #dfe6ef;
-}
-
-.btn-edit {
-    background: #e8f0ff;
-    color: #2563eb;
-}
-
-.btn-convert {
-    background: #e6f7ee;
-    color: #16834a;
-}
-
-/* Card */
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.card-header h2 {
-    font-size: 18px;
-    color: #172b4d;
-}
-
-/* Table */
-
-.table-wrapper {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 750px;
-}
-
-thead {
-    background: #f5f7fb;
-}
-
-th {
-    padding: 15px;
-    text-align: left;
-    font-size: 13px;
-    color: #64748b;
-}
-
-td {
-    padding: 15px;
-    border-bottom: 1px solid #edf0f5;
-    font-size: 14px;
-}
-
-tbody tr:hover {
-    background: #f9fbff;
-}
-
-/* Status */
-
-.status {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.status-New {
-    background: #e8f0ff;
-    color: #2563eb;
-}
-
-.status-Contacted {
-    background: #fff4df;
-    color: #b7791f;
-}
-
-.status-Interested {
-    background: #e6f7ee;
-    color: #16834a;
-}
-
-.status-Converted {
-    background: #dcfce7;
-    color: #15803d;
-}
-
-.status-Rejected {
-    background: #fee2e2;
-    color: #dc2626;
-}
-
-/* Actions */
-
-.actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px;
-    color: #718096;
-}
-
-/* Footer */
-
-.footer {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-/* Responsive */
-
-@media (max-width: 600px) {
-
-    .page {
-        margin: 15px auto;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-</style>
 </head>
 
-<body>
+<body class="leads-page">
 
-<div class="page">
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
 
-    <!-- Header -->
+<div class="sidebar">
 
-    <div class="header">
+    <div class="logo">
+        AuditFlow
+    </div>
 
-        <div>
-            <h1>Leads Management</h1>
-            <p>Dashboard / Leads</p>
+    <div class="logo-sub">
+        Audit & Tax Management System
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">
+            Main Menu
         </div>
 
-        <a href="add_lead.php" class="btn btn-primary">
-            + Add New Lead
+        <a href="../index.php">
+            ▦ Dashboard
+        </a>
+
+        <a href="leads.php" class="active">
+            ♧ Leads
+        </a>
+
+        <a href="clients.php">
+            ▣ Clients
+        </a>
+
+        <div class="menu-title">
+            Management
+        </div>
+
+        <a href="../engagements/edit_engagement.php">
+            ▤ Engagements
+        </a>
+
+        <a href="../staff_planner/planner.php">
+            ♙ Staff Planning
+        </a>
+
+        <a href="../timesheets/timesheets.php">
+            ◷ Timesheets
+        </a>
+
+        <a href="../tax_deadlines/index.php">
+            ▣ Tax Deadlines
+            <span class="coming-soon">Soon</span>
         </a>
 
     </div>
 
-    <!-- Leads Table -->
+</div>
 
-    <div class="card">
 
-        <div class="card-header">
-            <h2>All Leads</h2>
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="leads-topbar-heading">
+
+            <h1>Leads Management</h1>
+
+            <p>
+                Dashboard / Leads
+            </p>
+
         </div>
 
-        <div class="table-wrapper">
+        <div class="user-info">
 
-            <table>
+            <div class="leads-user-details">
+
+                <strong>
+                    <?= htmlspecialchars($fullName, ENT_QUOTES, "UTF-8") ?>
+                </strong>
+
+                <small>
+                    <?= htmlspecialchars($role, ENT_QUOTES, "UTF-8") ?>
+                </small>
+
+            </div>
+
+            <a
+                href="../authentication/logout.php"
+                class="logout-btn"
+                onclick="return confirm('Are you sure you want to logout?');"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         PAGE HEADER
+    ================================================== -->
+
+    <div class="leads-page-header">
+
+        <!-- LEFT SIDE -->
+
+        <div class="leads-header-left">
+
+            <div class="leads-heading">
+
+                <h2>
+                    Leads Overview
+                </h2>
+
+                <p>
+                    Manage and track your potential clients.
+                </p>
+
+            </div>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="leads-navigation-buttons">
+
+                <a href="../index.php" class="leads-btn leads-btn-secondary">
+
+                    ← Dashboard
+
+                </a>
+
+                <a href="clients.php" class="leads-btn leads-btn-secondary">
+
+                    View Clients →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="leads-header-right">
+
+            <a href="add_lead.php" class="leads-btn leads-btn-primary">
+
+                <span>+</span>
+
+                Add New Lead
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         LEADS CARD
+    ================================================== -->
+
+    <div class="leads-card">
+
+        <div class="leads-card-header">
+
+            <div>
+
+                <h3>
+                    All Leads
+                </h3>
+
+                <p>
+                    View and manage your registered potential clients.
+                </p>
+
+            </div>
+
+            <span class="leads-record-label">
+                Lead Records
+            </span>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="leads-table-wrapper">
+
+            <table class="leads-table">
 
                 <thead>
+
                     <tr>
+
                         <th>Lead ID</th>
+
                         <th>Company Name</th>
+
                         <th>Contact Person</th>
+
                         <th>Email</th>
+
                         <th>Phone</th>
+
                         <th>Status</th>
+
                         <th>Actions</th>
+
                     </tr>
+
                 </thead>
+
 
                 <tbody>
 
@@ -283,58 +260,153 @@ tbody tr:hover {
 
                     <?php while ($row = $result->fetch_assoc()): ?>
 
+                    <?php
+
+                    $status = $row["status"] ?? "";
+
+                    $statusClass = "status-" . str_replace(
+                        " ",
+                        "-",
+                        $status
+                    );
+
+                    ?>
+
                     <tr>
 
-                        <td>
-                            <?php echo htmlspecialchars($row["lead_id"]); ?>
-                        </td>
-
-                        <td>
-                            <strong>
-                                <?php echo htmlspecialchars($row["company_name"]); ?>
-                            </strong>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row["contact_person"] ?? ""); ?>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row["email"] ?? ""); ?>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars($row["phone"] ?? ""); ?>
-                        </td>
+                        <!-- LEAD ID -->
 
                         <td>
 
-                            <?php
-                            $status = $row["status"];
-                            $statusClass = "status-" . str_replace(" ", "-", $status);
-                            ?>
+                            <span class="leads-id">
 
-                            <span class="status <?php echo htmlspecialchars($statusClass); ?>">
-                                <?php echo htmlspecialchars($status); ?>
+                                #<?= htmlspecialchars(
+                                    $row["lead_id"],
+                                    ENT_QUOTES,
+                                    "UTF-8"
+                                ) ?>
+
                             </span>
 
                         </td>
 
+
+                        <!-- COMPANY NAME -->
+
                         <td>
 
-                            <div class="actions">
+                            <strong class="leads-company-name">
+
+                                <?= htmlspecialchars(
+                                    $row["company_name"],
+                                    ENT_QUOTES,
+                                    "UTF-8"
+                                ) ?>
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- CONTACT PERSON -->
+
+                        <td>
+
+                            <?= htmlspecialchars(
+                                $row["contact_person"] ?? "",
+                                ENT_QUOTES,
+                                "UTF-8"
+                            ) ?>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            <?php if (!empty($row["email"])): ?>
 
                                 <a
-                                    href="edit_lead.php?id=<?php echo $row['lead_id']; ?>"
-                                    class="btn btn-edit">
+                                    href="mailto:<?= htmlspecialchars(
+                                        $row["email"],
+                                        ENT_QUOTES,
+                                        "UTF-8"
+                                    ) ?>"
+                                    class="leads-email"
+                                >
+
+                                    <?= htmlspecialchars(
+                                        $row["email"],
+                                        ENT_QUOTES,
+                                        "UTF-8"
+                                    ) ?>
+
+                                </a>
+
+                            <?php else: ?>
+
+                                <span class="leads-muted">-</span>
+
+                            <?php endif; ?>
+
+                        </td>
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+                            <?= htmlspecialchars(
+                                $row["phone"] ?? "",
+                                ENT_QUOTES,
+                                "UTF-8"
+                            ) ?>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            <span class="status <?= htmlspecialchars(
+                                $statusClass,
+                                ENT_QUOTES,
+                                "UTF-8"
+                            ) ?>">
+
+                                <?= htmlspecialchars(
+                                    $status,
+                                    ENT_QUOTES,
+                                    "UTF-8"
+                                ) ?>
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="leads-actions">
+
+                                <a
+                                    href="edit_lead.php?id=<?= (int)$row['lead_id'] ?>"
+                                    class="leads-btn leads-btn-edit"
+                                >
                                     Edit
                                 </a>
 
-                                <?php if ($row["status"] !== "Converted"): ?>
+
+                                <?php if ($status !== "Converted"): ?>
 
                                     <a
-                                        href="convert_client.php?id=<?php echo $row['lead_id']; ?>"
-                                        class="btn btn-convert">
+                                        href="convert_client.php?id=<?= (int)$row['lead_id'] ?>"
+                                        class="leads-btn leads-btn-convert"
+                                    >
                                         Convert
                                     </a>
 
@@ -348,12 +420,34 @@ tbody tr:hover {
 
                     <?php endwhile; ?>
 
+
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="7" class="empty">
-                            No leads found.
+
+                        <td colspan="7" class="leads-empty">
+
+                            <div class="leads-empty-content">
+
+                                <h3>
+                                    No Leads Found
+                                </h3>
+
+                                <p>
+                                    There are currently no lead records available.
+                                </p>
+
+                                <a
+                                    href="add_lead.php"
+                                    class="leads-btn leads-btn-primary"
+                                >
+                                    + Add New Lead
+                                </a>
+
+                            </div>
+
                         </td>
+
                     </tr>
 
                 <?php endif; ?>
@@ -366,17 +460,12 @@ tbody tr:hover {
 
     </div>
 
-    <!-- Footer Navigation -->
 
-    <div class="footer">
+    <!-- COPYRIGHT -->
 
-        <a href="../index.php" class="btn btn-secondary">
-            ← Dashboard
-        </a>
+    <div class="leads-copyright">
 
-        <a href="clients.php" class="btn btn-secondary">
-            View Clients
-        </a>
+        © <?= date("Y") ?> AuditFlow. All rights reserved.
 
     </div>
 

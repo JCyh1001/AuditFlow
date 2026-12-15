@@ -14,6 +14,7 @@ function h($value) {
 }
 
 function valid_date($date) {
+
     if (!$date) {
         return false;
     }
@@ -44,81 +45,75 @@ function page_header($title) {
     <head>
 
         <meta charset="UTF-8">
-
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>AuditFlow | <?= h($title) ?></title>
 
-        <link rel="stylesheet" href="tax_deadline.css">
+        <link rel="stylesheet" href="../assets/style.css?v=3">
 
     </head>
 
     <body>
 
-    <div class="app-shell">
+    <div class="sidebar">
 
-        <aside class="sidebar">
+        <div class="logo">AuditFlow</div>
 
-            <div class="brand">
-                Audit<span>Flow</span>
+        <div class="logo-sub">
+            Audit &amp; Tax Management System
+        </div>
+
+        <div class="menu">
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <a href="../index.php">Dashboard</a>
+
+            <a href="../clients/leads.php">Leads</a>
+
+            <a href="../clients/clients.php">Clients</a>
+
+            <a href="../engagements/edit_engagement.php">Engagements</a>
+
+            <a href="../staff_planner/planner.php">Staff Planning</a>
+
+            <a href="../timesheets/timesheets.php">Timesheets</a>
+
+            <a href="index.php" class="active">Tax Deadlines</a>
+
+        </div>
+
+    </div>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div class="leads-topbar-heading">
+
+                <h1><?= h($title) ?></h1>
+
+                <p>Dashboard / Tax Deadlines / <?= h($title) ?></p>
+
             </div>
 
-            <div class="side-caption">
-                AUDIT & TAX MANAGEMENT
-            </div>
+            <div class="user-info">
 
-            <a class="side-link" href="../index.php">
-                Dashboard
-            </a>
-
-            <a class="side-link" href="../clients/leads.php">
-                Leads
-            </a>
-
-            <a class="side-link" href="../clients/clients.php">
-                Clients
-            </a>
-
-            <a class="side-link" href="../engagements/edit_engagement.php">
-                Engagements
-            </a>
-
-            <a class="side-link" href="../staff_planner/planner.php">
-                Staff Planning
-            </a>
-
-            <a class="side-link" href="../timesheets/timesheets.php">
-                Timesheets
-            </a>
-
-            <a class="side-link active" href="index.php">
-                Tax Deadlines
-            </a>
-
-            <div class="side-footer">
-                AuditFlow Management System
-            </div>
-
-        </aside>
-
-        <main class="main-content">
-
-            <div class="topbar">
-
-                <div>
-                    <div class="eyebrow">TAX MANAGEMENT</div>
-
-                    <h1><?= h($title) ?></h1>
-                </div>
-
-                <div class="user-chip">
+                <div class="leads-user-details">
                     <?= h($fullName) ?>
                 </div>
 
+                <a href="../authentication/logout.php" class="logout-btn">
+                    Logout
+                </a>
+
             </div>
+
+        </div>
 
     <?php
 }
+
 function refresh_deadline_status() {
 
     global $conn;
@@ -138,16 +133,18 @@ function refresh_deadline_status() {
         WHERE status <> 'Completed'
     ");
 }
+
 function page_footer() {
 
     ?>
 
-        </main>
+        <div class="leads-copyright">
+            © <?= date('Y') ?> AuditFlow. All rights reserved.
+        </div>
 
-    </div>
+    </main>
 
     </body>
-
     </html>
 
     <?php
