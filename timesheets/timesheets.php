@@ -119,7 +119,7 @@ $list = rows(
     (int) ($me['role'] === 'Partner')
 );
 
-page('Timesheets & time costing');
+page('Timesheets & Time Costing', 'timesheets', 'Engagement hours, approvals and budget variance');
 notice($error);
 ?>
 
@@ -156,7 +156,7 @@ notice($error);
     <button type="submit">Save draft</button>
 </form>
 
-<div class="scroll">
+<div class="card scroll">
     <table>
         <thead>
             <tr>
@@ -213,5 +213,7 @@ notice($error);
     </table>
 </div>
 
+        </div>
+    </main>
 </body>
 </html>

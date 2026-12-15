@@ -41,34 +41,59 @@ function numberHours($v,$max,$zero=false){
         throw new RuntimeException('Invalid hours.');
         return round((float)$v,2);        
 }
-function page($title){
-    echo '<!doctype html>
-    <html>
-    <head>
+function page($title, $active, $subtitle){
+    $links = [
+        'dashboard' => ['../index.php', 'Dashboard'],
+        'leads' => ['../clients/leads.php', 'Leads'],
+        'clients' => ['../clients/clients.php', 'Clients'],
+        'planner' => ['../staff_planner/planner.php', 'Staff Planner'],
+        'timesheets' => ['../timesheets/timesheets.php', 'Timesheets'],
+    ];
+    ?>
+<!doctype html>
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>'.h($title).'</title>
+    <title><?= h($title) ?> | AuditFlow</title>
     <link rel="stylesheet" href="../assets/style.css">
     <style>
-        table{width:100%;border-collapse:collapse;background:white}
-        td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
-        form{max-width:700px;margin:12px 0}
-        td form{padding:0;box-shadow:none;margin:0}
-        .warning{color:#b45309;font-weight:bold}
-        .scroll{overflow:auto}
-        nav{display:flex;gap:20px;flex-wrap:wrap}
+        .workforce-content { max-width: 1200px; margin-inline: auto; }
+        .workforce-content > form { max-width: 700px; }
+        .workforce-content h2 { font-size: 16px; margin-top: 24px; }
+        .workforce-content td form { padding: 0; margin: 0; border: 0; background: transparent; }
+        .workforce-content td button { margin: 2px 0; }
+        .workforce-content .warning { color: #92400e; font-weight: 600; }
     </style>
-    </head>
-    <body>
-        <nav>
-            <a href="../index.php">Dashboard</a>
-            <a href="../staff_planner/planner.php">Staff planner</a>
-            <a href="../timesheets/timesheets.php">Timesheets</a>
-            <a href="../authentication/logout.php">Logout</a>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">AuditFlow</div>
+        <div class="logo-sub">Audit &amp; Tax Management</div>
+        <nav class="menu" aria-label="Main navigation">
+            <?php foreach ($links as $key => [$url, $label]): ?>
+                <a href="<?= h($url) ?>" <?= $key === $active ? 'class="active" aria-current="page"' : '' ?>>
+                    <?= h($label) ?>
+                </a>
+            <?php endforeach; ?>
         </nav>
-        <h1>'.h($title).'</h1>
-    </body>
-</html>';
+    </aside>
+    <main class="main">
+        <div class="workforce-content">
+            <header class="topbar">
+                <div>
+                    <h1><?= h($title) ?></h1>
+                    <p class="subtitle"><?= h($subtitle) ?></p>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="user-name"><?= h($_SESSION['full_name'] ?? 'User') ?></div>
+                        <div class="user-role"><?= h($_SESSION['role'] ?? 'Staff') ?></div>
+                    </div>
+                    <a class="logout-btn" href="../authentication/logout.php">Logout</a>
+                </div>
+            </header>
+    <?php
 }
 function notice($error){
     if($error)echo '<p class="warning">'.h($error).'</p>';
