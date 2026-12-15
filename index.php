@@ -536,9 +536,8 @@ function e($value) {
 
         <div class="menu-title">Management</div>
 
-        <a href="#">
+        <a href="engagements/edit_engagement.php">
             ▤ Engagements
-            <span class="coming-soon">Soon</span>
         </a>
 
         <a href="staff_planner/planner.php">
@@ -549,7 +548,7 @@ function e($value) {
             ◷ Timesheets
         </a>
 
-        <a href="#">
+        <a href="tax_deadlines/tax_deadlines.php">
             ▣ Tax Deadlines
             <span class="coming-soon">Soon</span>
         </a>
