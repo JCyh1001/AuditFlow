@@ -168,19 +168,11 @@ $totalClients = $countResult->fetch_assoc()["total"];
 
     <div class="clients-page-actions">
 
-        <div class="clients-breadcrumb">
-            Dashboard / Clients
-        </div>
-
         <div class="clients-action-buttons">
 
-            <a href="../index.php" class="clients-btn clients-btn-secondary">
-                ← Dashboard
-            </a>
-
-            <a href="leads.php" class="clients-btn clients-btn-secondary">
-                View Leads →
-            </a>
+            <a href="leads.php" class="leads-btn leads-btn-primary">
+    View Leads →
+</a>
 
         </div>
 

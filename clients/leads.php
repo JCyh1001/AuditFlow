@@ -164,12 +164,6 @@ $role = $_SESSION["role"] ?? "Staff";
 
             <div class="leads-navigation-buttons">
 
-                <a href="../index.php" class="leads-btn leads-btn-secondary">
-
-                    ← Dashboard
-
-                </a>
-
                 <a href="clients.php" class="leads-btn leads-btn-secondary">
 
                     View Clients →
