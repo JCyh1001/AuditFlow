@@ -536,7 +536,7 @@ function e($value) {
 
         <div class="menu-title">Management</div>
 
-        <a href="engagements/edit_engagement.php">
+        <a href="engagements/engagements.php">
             ▤ Engagements
         </a>
 

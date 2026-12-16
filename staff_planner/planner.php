@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../includes/workforce.php';
@@ -12,7 +13,6 @@ if (!is_string($week) || !validDate($week)) {
 
 $week = date('Y-m-d', strtotime('monday this week', strtotime($week)));
 $weekEnd = date('Y-m-d', strtotime($week . ' +6 days'));
-
 
 /* =====================================================
    HANDLE POST REQUEST
@@ -94,7 +94,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 }
 
-
 /* =====================================================
    GET STAFF DATA
 ===================================================== */
@@ -125,7 +124,6 @@ $staff = rows(
     $week
 );
 
-
 /* =====================================================
    GET ENGAGEMENT ASSIGNMENTS
 ===================================================== */
@@ -147,7 +145,6 @@ $assignments = rows(
 
      WHERE s.status = 'Active'"
 );
-
 
 /* =====================================================
    CALCULATE SUMMARY
@@ -177,14 +174,12 @@ foreach ($staff as $s) {
 
 }
 
-
 /* =====================================================
    USER INFORMATION
 ===================================================== */
 
 $fullName = $_SESSION['full_name'] ?? 'User';
 $role = $_SESSION['role'] ?? 'Staff';
-
 
 /* =====================================================
    FORMAT PLANNING PERIOD
@@ -211,7 +206,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 </head>
 
 <body class="staff-planner-page">
-
 
 <!-- ==================================================
      SIDEBAR
@@ -269,13 +263,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
 </div>
 
-
 <!-- ==================================================
      MAIN CONTENT
 ================================================== -->
 
 <div class="main">
-
 
     <!-- TOPBAR -->
 
@@ -291,7 +283,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
         </div>
 
-
         <div class="user-info">
 
             <div class="staff-user-details">
@@ -306,7 +297,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
-
             <a
                 href="../authentication/logout.php"
                 class="logout-btn"
@@ -318,7 +308,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
         </div>
 
     </div>
-
 
     <!-- ==================================================
          PAGE HEADER
@@ -340,29 +329,22 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
+            <!-- ONLY VIEW TIMESHEETS BUTTON -->
 
             <div class="staff-navigation-buttons">
 
-    <a
-        href="../index.php"
-        class="staff-btn staff-btn-primary"
-    >
-        ← Dashboard
-    </a>
+                <a
+                    href="../timesheets/timesheets.php"
+                    class="staff-btn staff-btn-primary"
+                >
+                    View Timesheets →
+                </a>
 
-    <a
-        href="../timesheets/timesheets.php"
-        class="staff-btn staff-btn-primary"
-    >
-        View Timesheets →
-    </a>
-
-</div>
+            </div>
 
         </div>
 
     </div>
-
 
     <!-- ==================================================
          ERROR MESSAGE
@@ -380,13 +362,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
     <?php endif; ?>
 
-
     <!-- ==================================================
          WEEK FILTER & SELECTED PERIOD
     ================================================== -->
 
     <div class="staff-period-layout">
-
 
         <!-- WEEK FILTER -->
 
@@ -403,7 +383,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                 </p>
 
             </div>
-
 
             <form method="get" class="staff-week-form">
 
@@ -423,7 +402,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                 </div>
 
-
                 <button
                     type="submit"
                     class="staff-btn staff-btn-primary"
@@ -434,7 +412,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
             </form>
 
         </div>
-
 
         <!-- SELECTED PLANNING PERIOD -->
 
@@ -460,7 +437,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
-
             <div class="staff-period-dates">
 
                 <div class="staff-period-date">
@@ -473,9 +449,7 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                 </div>
 
-
                 <div class="staff-period-divider"></div>
-
 
                 <div class="staff-period-date">
 
@@ -489,7 +463,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
-
             <div class="staff-period-footer">
 
                 Monday – Sunday
@@ -500,13 +473,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
     </div>
 
-
     <!-- ==================================================
          SUMMARY CARDS
     ================================================== -->
 
     <div class="staff-stats">
-
 
         <!-- ACTIVE STAFF -->
 
@@ -533,7 +504,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
             </div>
 
         </div>
-
 
         <!-- WEEKLY CAPACITY -->
 
@@ -567,7 +537,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
         </div>
 
-
         <!-- ALLOCATED HOURS -->
 
         <div class="staff-stat-card staff-stat-allocated">
@@ -599,7 +568,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
             </div>
 
         </div>
-
 
         <!-- REMAINING HOURS -->
 
@@ -633,9 +601,7 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
         </div>
 
-
     </div>
-
 
     <!-- ==================================================
          STAFF ALLOCATION TABLE
@@ -657,13 +623,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
-
             <span class="staff-record-label">
                 <?= $totalStaff ?> Staff Records
             </span>
 
         </div>
-
 
         <div class="staff-table-wrapper">
 
@@ -686,7 +650,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                     </tr>
 
                 </thead>
-
 
                 <tbody>
 
@@ -718,11 +681,9 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                             </td>
 
-
                             <td>
                                 <?= number_format($capacity, 2) ?> hrs
                             </td>
-
 
                             <td>
 
@@ -741,7 +702,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                             </td>
 
-
                             <td>
 
                                 <strong class="<?= $remaining < 0 ? 'staff-negative' : 'staff-positive' ?>">
@@ -751,7 +711,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                                 </strong>
 
                             </td>
-
 
                             <td>
 
@@ -781,7 +740,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                     <?php endforeach; ?>
 
-
                 <?php else: ?>
 
                     <tr>
@@ -808,16 +766,13 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
     </div>
 
-
     <!-- ==================================================
          MANAGER MANAGEMENT
     ================================================== -->
 
     <?php if ($manager): ?>
 
-
         <div class="staff-management-grid">
-
 
             <!-- ALLOCATE HOURS -->
 
@@ -839,7 +794,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                 </div>
 
-
                 <form
                     method="post"
                     action="planner.php?week=<?= h($week) ?>"
@@ -853,7 +807,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                         name="action"
                         value="allocate"
                     >
-
 
                     <div class="staff-form-group">
 
@@ -880,7 +833,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                         </select>
 
                     </div>
-
 
                     <div class="staff-form-group">
 
@@ -915,7 +867,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                     </div>
 
-
                     <p
                         id="assignment-message"
                         class="staff-form-warning"
@@ -926,7 +877,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                         Assign staff in Engagement Management first.
 
                     </p>
-
 
                     <div class="staff-form-group">
 
@@ -947,7 +897,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                     </div>
 
-
                     <div class="staff-form-actions">
 
                         <button
@@ -963,8 +912,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                 </form>
 
             </div>
-
-
 
             <!-- SET CAPACITY -->
 
@@ -986,7 +933,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                 </div>
 
-
                 <form
                     method="post"
                     action="planner.php?week=<?= h($week) ?>"
@@ -1000,7 +946,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
                         name="action"
                         value="capacity"
                     >
-
 
                     <div class="staff-form-group">
 
@@ -1031,7 +976,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                     </div>
 
-
                     <div class="staff-form-group">
 
                         <label for="capacity-hours">
@@ -1051,13 +995,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
                     </div>
 
-
                     <div class="staff-capacity-note">
 
                         Maximum allowed capacity: 168 hours per week.
 
                     </div>
-
 
                     <div class="staff-form-actions">
 
@@ -1074,12 +1016,9 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             </div>
 
-
         </div>
 
-
     <?php endif; ?>
-
 
     <!-- ==================================================
          COPYRIGHT
@@ -1087,13 +1026,11 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
     <div class="staff-copyright">
 
-        © <?= date('Y') ?> AuditFlow. All rights reserved.
+        ©️ <?= date('Y') ?> AuditFlow. All rights reserved.
 
     </div>
 
-
 </div>
-
 
 <!-- ==================================================
      JAVASCRIPT
@@ -1112,7 +1049,6 @@ if (staffSelect) {
     const assignmentMessage = document.getElementById('assignment-message');
 
     const options = Array.from(engagementSelect.options).slice(1);
-
 
     function refresh() {
 
@@ -1138,13 +1074,11 @@ if (staffSelect) {
 
     }
 
-
     staffSelect.addEventListener('change', refresh);
 
     refresh();
 
 }
-
 
 // Automatically display existing weekly capacity
 
@@ -1169,7 +1103,6 @@ if (capacityStaff) {
 }
 
 </script>
-
 
 </body>
 </html>

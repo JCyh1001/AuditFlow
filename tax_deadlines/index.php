@@ -59,14 +59,17 @@ page_header('Tax Deadlines');
     <div class="leads-header-left">
 
         <div class="leads-heading">
+
             <h2>Tax Deadline Management</h2>
 
             <p>
                 Monitor tax milestones, due dates and completion status.
             </p>
+
         </div>
 
     </div>
+
 
     <div class="leads-header-right">
 
@@ -86,6 +89,7 @@ page_header('Tax Deadlines');
 
 </div>
 
+
 <?php if (!empty($_SESSION['deadline_message'])): ?>
 
     <div class="deadline-notice <?= h($_SESSION['deadline_message_type'] ?? 'success') ?>">
@@ -104,61 +108,127 @@ page_header('Tax Deadlines');
 <?php endif; ?>
 
 
+<!-- ==================================================
+     SUMMARY CARDS
+================================================== -->
+
 <div class="deadline-summary-grid">
 
-    <div class="deadline-summary-card">
 
-        <div class="deadline-summary-label">
-            Total Deadlines
+    <!-- TOTAL DEADLINES -->
+
+    <div class="deadline-summary-card deadline-summary-total">
+
+        <div class="deadline-summary-top">
+
+            <div class="deadline-summary-icon">
+                ▤
+            </div>
+
+            <span class="deadline-summary-label">
+                Total Deadlines
+            </span>
+
         </div>
 
         <div class="deadline-summary-value">
             <?= (int)$total ?>
         </div>
 
+        <div class="deadline-summary-description">
+            All registered tax deadlines
+        </div>
+
     </div>
 
 
-    <div class="deadline-summary-card">
+    <!-- UPCOMING -->
 
-        <div class="deadline-summary-label">
-            Upcoming
+    <div class="deadline-summary-card deadline-summary-upcoming">
+
+        <div class="deadline-summary-top">
+
+            <div class="deadline-summary-icon">
+                ◷
+            </div>
+
+            <span class="deadline-summary-label">
+                Upcoming
+            </span>
+
         </div>
 
         <div class="deadline-summary-value">
             <?= (int)$upcoming ?>
         </div>
 
+        <div class="deadline-summary-description">
+            Deadlines scheduled ahead
+        </div>
+
     </div>
 
 
-    <div class="deadline-summary-card">
+    <!-- OVERDUE -->
 
-        <div class="deadline-summary-label">
-            Overdue
+    <div class="deadline-summary-card deadline-summary-overdue">
+
+        <div class="deadline-summary-top">
+
+            <div class="deadline-summary-icon">
+                !
+            </div>
+
+            <span class="deadline-summary-label">
+                Overdue
+            </span>
+
         </div>
 
         <div class="deadline-summary-value">
             <?= (int)$overdue ?>
         </div>
 
+        <div class="deadline-summary-description">
+            Deadlines requiring attention
+        </div>
+
     </div>
 
 
-    <div class="deadline-summary-card">
+    <!-- COMPLETED -->
 
-        <div class="deadline-summary-label">
-            Completed
+    <div class="deadline-summary-card deadline-summary-completed">
+
+        <div class="deadline-summary-top">
+
+            <div class="deadline-summary-icon">
+                ✓
+            </div>
+
+            <span class="deadline-summary-label">
+                Completed
+            </span>
+
         </div>
 
         <div class="deadline-summary-value">
             <?= (int)$completed ?>
         </div>
 
+        <div class="deadline-summary-description">
+            Successfully completed deadlines
+        </div>
+
     </div>
+
 
 </div>
 
+
+<!-- ==================================================
+     DEADLINE REGISTER
+================================================== -->
 
 <section class="leads-card">
 
@@ -202,6 +272,7 @@ page_header('Tax Deadlines');
                 </tr>
 
             </thead>
+
 
             <tbody>
 
@@ -251,6 +322,7 @@ page_header('Tax Deadlines');
                                 >
                                     Edit
                                 </a>
+
 
                                 <?php if ($row['status'] !== 'Completed'): ?>
 
