@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 14, 2026 at 05:59 PM
+-- Generation Time: Dec 16, 2026 at 05:21 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -174,20 +174,59 @@ CREATE TABLE `tax_deadlines` (
   `deadline_id` int(11) NOT NULL,
   `client_id` int(11) NOT NULL,
   `engagement_id` int(11) DEFAULT NULL,
-  `deadline_name` varchar(150) NOT NULL,
+  `milestone_type` varchar(100) NOT NULL,
   `due_date` date NOT NULL,
-  `responsible_staff_id` int(11) DEFAULT NULL,
+  `assigned_staff_id` int(11) DEFAULT NULL,
+  `rule_id` int(11) DEFAULT NULL,
+  `commencement_date` date DEFAULT NULL,
   `status` enum('Upcoming','Completed','Overdue') DEFAULT 'Upcoming',
-  `completion_evidence` text DEFAULT NULL
+  `completion_notes` text DEFAULT NULL,
+  `evidence_ref_no` varchar(100) DEFAULT NULL,
+  `evidence_file_path` varchar(255) DEFAULT NULL,
+  `completed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tax_deadlines`
 --
 
-INSERT INTO `tax_deadlines` (`deadline_id`, `client_id`, `engagement_id`, `deadline_name`, `due_date`, `responsible_staff_id`, `status`, `completion_evidence`) VALUES
-(1, 1, 2, 'Annual Tax Filing', '2027-01-15', 4, 'Upcoming', NULL),
-(2, 1, 2, 'Previous Tax Submission', '2026-12-01', 4, 'Overdue', NULL);
+INSERT INTO `tax_deadlines` (`deadline_id`, `client_id`, `engagement_id`, `milestone_type`, `due_date`, `assigned_staff_id`, `rule_id`, `commencement_date`, `status`, `completion_notes`, `evidence_ref_no`, `evidence_file_path`, `completed_at`, `created_at`, `updated_at`) VALUES
+(1, 1, 2, 'Annual Tax Filing', '2027-01-15', 4, NULL, NULL, 'Upcoming', NULL, NULL, NULL, NULL, '2026-12-15 16:39:36', '2026-12-15 16:39:36'),
+(2, 1, 2, 'Previous Tax Submission', '2026-12-01', 4, NULL, NULL, 'Completed', NULL, NULL, NULL, '2026-12-16 23:44:32', '2026-12-15 16:39:36', '2026-12-16 15:44:32'),
+(3, 1, 2, 'First Tax Estimate', '2026-12-14', 2, 1, '2026-12-14', 'Overdue', NULL, NULL, NULL, NULL, '2026-12-15 16:55:28', '2026-12-15 16:55:28'),
+(4, 1, 2, 'Second Tax Estimate', '2027-06-14', 2, 2, '2026-12-14', 'Upcoming', NULL, NULL, NULL, NULL, '2026-12-15 16:55:28', '2026-12-15 16:55:28'),
+(5, 1, 2, 'Third Tax Estimate', '2027-09-14', 2, 3, '2026-12-14', 'Upcoming', NULL, NULL, NULL, NULL, '2026-12-15 16:55:28', '2026-12-15 16:55:28'),
+(6, 1, 2, 'Final Tax Estimate', '2027-11-14', 2, 4, '2026-12-14', 'Upcoming', NULL, NULL, NULL, NULL, '2026-12-15 16:55:28', '2026-12-15 16:55:28');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tax_rule_configs`
+--
+
+CREATE TABLE `tax_rule_configs` (
+  `rule_id` int(11) NOT NULL,
+  `rule_code` varchar(50) NOT NULL,
+  `milestone_name` varchar(100) NOT NULL,
+  `offset_months` int(11) NOT NULL DEFAULT 0,
+  `offset_days` int(11) NOT NULL DEFAULT 0,
+  `reminder_lead_days` int(11) NOT NULL DEFAULT 14,
+  `is_prototype_unverified` tinyint(1) NOT NULL DEFAULT 1,
+  `disclaimer_note` varchar(255) NOT NULL DEFAULT 'PROTOTYPE SIMULATION RULE ONLY - UNVERIFIED AGAINST STATUTORY LHDN REGULATIONS',
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tax_rule_configs`
+--
+
+INSERT INTO `tax_rule_configs` (`rule_id`, `rule_code`, `milestone_name`, `offset_months`, `offset_days`, `reminder_lead_days`, `is_prototype_unverified`, `disclaimer_note`, `updated_at`) VALUES
+(1, 'CP204_1', 'First Tax Estimate', 0, 0, 30, 1, 'Prototype rule only. Verify official tax requirements.', '2026-12-15 16:50:11'),
+(2, 'CP204_2', 'Second Tax Estimate', 6, 0, 30, 1, 'Prototype rule only. Verify official tax requirements.', '2026-12-15 16:50:11'),
+(3, 'CP204_3', 'Third Tax Estimate', 9, 0, 30, 1, 'Prototype rule only. Verify official tax requirements.', '2026-12-15 16:50:11'),
+(4, 'CP204_4', 'Final Tax Estimate', 11, 0, 30, 1, 'Prototype rule only. Verify official tax requirements.', '2026-12-15 16:50:11');
 
 -- --------------------------------------------------------
 
@@ -287,8 +326,16 @@ ALTER TABLE `staff`
 ALTER TABLE `tax_deadlines`
   ADD PRIMARY KEY (`deadline_id`),
   ADD KEY `client_id` (`client_id`),
-  ADD KEY `engagement_id` (`engagement_id`),
-  ADD KEY `responsible_staff_id` (`responsible_staff_id`);
+  ADD KEY `fk_tax_deadlines_rule` (`rule_id`),
+  ADD KEY `fk_tax_deadlines_engagement` (`engagement_id`),
+  ADD KEY `fk_tax_deadlines_staff` (`assigned_staff_id`);
+
+--
+-- Indexes for table `tax_rule_configs`
+--
+ALTER TABLE `tax_rule_configs`
+  ADD PRIMARY KEY (`rule_id`),
+  ADD UNIQUE KEY `rule_code` (`rule_code`);
 
 --
 -- Indexes for table `timesheets`
@@ -351,7 +398,13 @@ ALTER TABLE `staff`
 -- AUTO_INCREMENT for table `tax_deadlines`
 --
 ALTER TABLE `tax_deadlines`
-  MODIFY `deadline_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `deadline_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `tax_rule_configs`
+--
+ALTER TABLE `tax_rule_configs`
+  MODIFY `rule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `timesheets`
@@ -400,9 +453,10 @@ ALTER TABLE `leads`
 -- Constraints for table `tax_deadlines`
 --
 ALTER TABLE `tax_deadlines`
-  ADD CONSTRAINT `tax_deadlines_ibfk_1` FOREIGN KEY (`client_id`) REFERENCES `clients` (`client_id`),
-  ADD CONSTRAINT `tax_deadlines_ibfk_2` FOREIGN KEY (`engagement_id`) REFERENCES `engagements` (`engagement_id`),
-  ADD CONSTRAINT `tax_deadlines_ibfk_3` FOREIGN KEY (`responsible_staff_id`) REFERENCES `staff` (`staff_id`);
+  ADD CONSTRAINT `fk_tax_deadlines_engagement` FOREIGN KEY (`engagement_id`) REFERENCES `engagements` (`engagement_id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_tax_deadlines_rule` FOREIGN KEY (`rule_id`) REFERENCES `tax_rule_configs` (`rule_id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_tax_deadlines_staff` FOREIGN KEY (`assigned_staff_id`) REFERENCES `staff` (`staff_id`),
+  ADD CONSTRAINT `tax_deadlines_ibfk_1` FOREIGN KEY (`client_id`) REFERENCES `clients` (`client_id`);
 
 --
 -- Constraints for table `timesheets`
