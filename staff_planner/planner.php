@@ -185,6 +185,14 @@ foreach ($staff as $s) {
 $fullName = $_SESSION['full_name'] ?? 'User';
 $role = $_SESSION['role'] ?? 'Staff';
 
+
+/* =====================================================
+   FORMAT PLANNING PERIOD
+===================================================== */
+
+$periodStart = date('d M Y', strtotime($week));
+$periodEnd = date('d M Y', strtotime($weekEnd));
+
 ?>
 
 <!DOCTYPE html>
@@ -237,7 +245,6 @@ $role = $_SESSION['role'] ?? 'Staff';
             ▣ Clients
         </a>
 
-
         <div class="menu-title">
             Management
         </div>
@@ -256,7 +263,6 @@ $role = $_SESSION['role'] ?? 'Staff';
 
         <a href="../tax_deadlines/index.php">
             ▣ Tax Deadlines
-            <span class="coming-soon">Soon</span>
         </a>
 
     </div>
@@ -337,21 +343,21 @@ $role = $_SESSION['role'] ?? 'Staff';
 
             <div class="staff-navigation-buttons">
 
-                <a
-                    href="../index.php"
-                    class="staff-btn staff-btn-secondary"
-                >
-                    ← Dashboard
-                </a>
+    <a
+        href="../index.php"
+        class="staff-btn staff-btn-primary"
+    >
+        ← Dashboard
+    </a>
 
-                <a
-                    href="../timesheets/timesheets.php"
-                    class="staff-btn staff-btn-secondary"
-                >
-                    View Timesheets →
-                </a>
+    <a
+        href="../timesheets/timesheets.php"
+        class="staff-btn staff-btn-primary"
+    >
+        View Timesheets →
+    </a>
 
-            </div>
+</div>
 
         </div>
 
@@ -376,58 +382,119 @@ $role = $_SESSION['role'] ?? 'Staff';
 
 
     <!-- ==================================================
-         WEEK FILTER
+         WEEK FILTER & SELECTED PERIOD
     ================================================== -->
 
-    <div class="staff-filter-card">
-
-        <div class="staff-filter-info">
-
-            <h3>Weekly Planning Period</h3>
-
-            <p>
-                Select a date to view its corresponding working week.
-            </p>
-
-        </div>
+    <div class="staff-period-layout">
 
 
-        <form method="get" class="staff-week-form">
+        <!-- WEEK FILTER -->
 
-            <div class="staff-week-field">
+        <div class="staff-filter-card">
 
-                <label for="week">
-                    Select Week
-                </label>
+            <div class="staff-filter-info">
 
-                <input
-                    type="date"
-                    id="week"
-                    name="week"
-                    value="<?= h($week) ?>"
-                    required
-                >
+                <h3>
+                    Weekly Planning Period
+                </h3>
+
+                <p>
+                    Select a date to view its corresponding working week.
+                </p>
 
             </div>
 
 
-            <button
-                type="submit"
-                class="staff-btn staff-btn-primary"
-            >
-                View Week
-            </button>
+            <form method="get" class="staff-week-form">
 
-        </form>
+                <div class="staff-week-field">
 
+                    <label for="week">
+                        Select Week
+                    </label>
+
+                    <input
+                        type="date"
+                        id="week"
+                        name="week"
+                        value="<?= h($week) ?>"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="staff-btn staff-btn-primary"
+                >
+                    View Week
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SELECTED PLANNING PERIOD -->
 
         <div class="staff-period">
 
-            <span>Current Planning Period</span>
+            <div class="staff-period-top">
 
-            <strong>
-                <?= h($week) ?> — <?= h($weekEnd) ?>
-            </strong>
+                <div>
+
+                    <span class="staff-period-label">
+                        Selected Planning Period
+                    </span>
+
+                    <h3>
+                        Weekly Overview
+                    </h3>
+
+                </div>
+
+                <span class="staff-period-icon">
+                    ◷
+                </span>
+
+            </div>
+
+
+            <div class="staff-period-dates">
+
+                <div class="staff-period-date">
+
+                    <span>START DATE</span>
+
+                    <strong>
+                        <?= h($periodStart) ?>
+                    </strong>
+
+                </div>
+
+
+                <div class="staff-period-divider"></div>
+
+
+                <div class="staff-period-date">
+
+                    <span>END DATE</span>
+
+                    <strong>
+                        <?= h($periodEnd) ?>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="staff-period-footer">
+
+                Monday – Sunday
+
+            </div>
 
         </div>
 
@@ -440,10 +507,21 @@ $role = $_SESSION['role'] ?? 'Staff';
 
     <div class="staff-stats">
 
-        <div class="staff-stat-card">
 
-            <div class="staff-stat-label">
-                Active Staff
+        <!-- ACTIVE STAFF -->
+
+        <div class="staff-stat-card staff-stat-active">
+
+            <div class="staff-stat-top">
+
+                <div class="staff-stat-icon">
+                    ♙
+                </div>
+
+                <span class="staff-stat-label">
+                    Active Staff
+                </span>
+
             </div>
 
             <div class="staff-stat-number">
@@ -457,14 +535,30 @@ $role = $_SESSION['role'] ?? 'Staff';
         </div>
 
 
-        <div class="staff-stat-card">
+        <!-- WEEKLY CAPACITY -->
 
-            <div class="staff-stat-label">
-                Weekly Capacity
+        <div class="staff-stat-card staff-stat-capacity">
+
+            <div class="staff-stat-top">
+
+                <div class="staff-stat-icon">
+                    ◷
+                </div>
+
+                <span class="staff-stat-label">
+                    Weekly Capacity
+                </span>
+
             </div>
 
             <div class="staff-stat-number">
+
                 <?= number_format($totalCapacity, 2) ?>
+
+                <span class="staff-stat-unit">
+                    hrs
+                </span>
+
             </div>
 
             <div class="staff-stat-note">
@@ -474,14 +568,30 @@ $role = $_SESSION['role'] ?? 'Staff';
         </div>
 
 
-        <div class="staff-stat-card">
+        <!-- ALLOCATED HOURS -->
 
-            <div class="staff-stat-label">
-                Allocated Hours
+        <div class="staff-stat-card staff-stat-allocated">
+
+            <div class="staff-stat-top">
+
+                <div class="staff-stat-icon">
+                    ▤
+                </div>
+
+                <span class="staff-stat-label">
+                    Allocated Hours
+                </span>
+
             </div>
 
             <div class="staff-stat-number">
+
                 <?= number_format($totalAllocated, 2) ?>
+
+                <span class="staff-stat-unit">
+                    hrs
+                </span>
+
             </div>
 
             <div class="staff-stat-note">
@@ -491,14 +601,30 @@ $role = $_SESSION['role'] ?? 'Staff';
         </div>
 
 
-        <div class="staff-stat-card">
+        <!-- REMAINING HOURS -->
 
-            <div class="staff-stat-label">
-                Remaining Hours
+        <div class="staff-stat-card staff-stat-remaining">
+
+            <div class="staff-stat-top">
+
+                <div class="staff-stat-icon">
+                    ✓
+                </div>
+
+                <span class="staff-stat-label">
+                    Remaining Hours
+                </span>
+
             </div>
 
             <div class="staff-stat-number">
+
                 <?= number_format($totalRemaining, 2) ?>
+
+                <span class="staff-stat-unit">
+                    hrs
+                </span>
+
             </div>
 
             <div class="staff-stat-note">
@@ -506,6 +632,7 @@ $role = $_SESSION['role'] ?? 'Staff';
             </div>
 
         </div>
+
 
     </div>
 
@@ -631,25 +758,19 @@ $role = $_SESSION['role'] ?? 'Staff';
                                 <?php if ($remaining < 0): ?>
 
                                     <span class="staff-status staff-status-danger">
-
                                         Over-allocated
-
                                     </span>
 
                                 <?php elseif ($remaining == 0): ?>
 
                                     <span class="staff-status staff-status-neutral">
-
                                         Fully Allocated
-
                                     </span>
 
                                 <?php else: ?>
 
                                     <span class="staff-status staff-status-success">
-
                                         Available
-
                                     </span>
 
                                 <?php endif; ?>
