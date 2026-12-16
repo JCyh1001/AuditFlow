@@ -68,7 +68,7 @@ $role = $_SESSION["role"] ?? "Staff";
             Management
         </div>
 
-        <a href="../engagements/edit_engagement.php">
+        <a href="../engagements/engagements.php">
             ▤ Engagements
         </a>
 
@@ -82,7 +82,6 @@ $role = $_SESSION["role"] ?? "Staff";
 
         <a href="../tax_deadlines/index.php">
             ▣ Tax Deadlines
-            <span class="coming-soon">Soon</span>
         </a>
 
     </div>
@@ -103,10 +102,6 @@ $role = $_SESSION["role"] ?? "Staff";
         <div class="leads-topbar-heading">
 
             <h1>Leads Management</h1>
-
-            <p>
-                Dashboard / Leads
-            </p>
 
         </div>
 
@@ -159,21 +154,17 @@ $role = $_SESSION["role"] ?? "Staff";
 
             </div>
 
-
             <!-- NAVIGATION BUTTONS -->
 
             <div class="leads-navigation-buttons">
 
                 <a href="clients.php" class="leads-btn leads-btn-secondary">
-
                     View Clients →
-
                 </a>
 
             </div>
 
         </div>
-
 
         <!-- RIGHT SIDE -->
 
@@ -393,7 +384,6 @@ $role = $_SESSION["role"] ?? "Staff";
                                 >
                                     Edit
                                 </a>
-
 
                                 <?php if ($status !== "Converted"): ?>
 

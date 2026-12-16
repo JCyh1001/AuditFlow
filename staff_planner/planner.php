@@ -243,7 +243,7 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
             Management
         </div>
 
-        <a href="../engagements/edit_engagement.php">
+        <a href="../engagements/engagements.php">
             ▤ Engagements
         </a>
 
@@ -277,9 +277,6 @@ $periodEnd = date('d M Y', strtotime($weekEnd));
 
             <h1>Staff Planning</h1>
 
-            <p>
-                Dashboard / Staff Planning
-            </p>
 
         </div>
 

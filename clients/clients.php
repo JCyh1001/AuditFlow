@@ -94,7 +94,7 @@ $totalClients = $countResult->fetch_assoc()["total"];
 
         <div class="menu-title">Management</div>
 
-        <a href="../engagements/edit_engagement.php">
+        <a href="../engagements/engagements.php">
             ▤ Engagements
         </a>
 
@@ -171,8 +171,8 @@ $totalClients = $countResult->fetch_assoc()["total"];
         <div class="clients-action-buttons">
 
             <a href="leads.php" class="leads-btn leads-btn-primary">
-    View Leads →
-</a>
+                View Leads →
+            </a>
 
         </div>
 

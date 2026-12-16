@@ -154,25 +154,41 @@ $role = $_SESSION['role'] ?? 'Staff';
 
     <div class="menu">
 
-        <div class="menu-title">MAIN MENU</div>
+        <div class="menu-title">Main Menu</div>
 
-        <a href="../index.php">Dashboard</a>
+        <a href="../index.php">
+            ▦ Dashboard
+        </a>
 
-        <a href="../clients/leads.php">Leads</a>
+        <a href="../clients/leads.php">
+            ♧ Leads
+        </a>
 
-        <a href="../clients/clients.php">Clients</a>
+        <a href="../clients/clients.php">
+            ▣ Clients
+        </a>
 
-        <a href="../engagements/edit_engagement.php">Engagements</a>
+        <div class="menu-title">Management</div>
 
-        <a href="../staff_planner/planner.php">Staff Planning</a>
+        <a href="../engagements/engagements.php">
+            ▤ Engagements
+        </a>
 
-        <a href="timesheets.php" class="active">Timesheets</a>
+        <a href="../staff_planner/planner.php">
+            ♙ Staff Planning
+        </a>
+
+        <a href="timesheets.php" class="active">
+            ◷ Timesheets
+        </a>
 
         <a href="../tax_deadlines/index.php">
-            Tax Deadlines
+            ▣ Tax Deadlines
         </a>
 
     </div>
+
+</div>
 
 </div>
 
@@ -183,7 +199,6 @@ $role = $_SESSION['role'] ?? 'Staff';
 
         <div class="timesheets-topbar-heading">
             <h1>Timesheets</h1>
-            <p>Dashboard / Timesheets</p>
         </div>
 
         <div class="user-info">
