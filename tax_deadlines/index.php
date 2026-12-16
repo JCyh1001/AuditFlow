@@ -4,6 +4,12 @@ require_once __DIR__ . '/_bootstrap.php';
 
 refresh_deadline_status();
 
+/*
+|--------------------------------------------------------------------------
+| Get Deadline Records
+|--------------------------------------------------------------------------
+*/
+
 $sql = "
     SELECT
         d.*,
@@ -26,6 +32,12 @@ $sql = "
 ";
 
 $result = $conn->query($sql);
+
+/*
+|--------------------------------------------------------------------------
+| Get Summary Statistics
+|--------------------------------------------------------------------------
+*/
 
 $total = $conn->query("
     SELECT COUNT(*) AS total
@@ -50,9 +62,19 @@ $completed = $conn->query("
     WHERE status = 'Completed'
 ")->fetch_assoc()['total'];
 
+/*
+|--------------------------------------------------------------------------
+| Page Header
+|--------------------------------------------------------------------------
+*/
+
 page_header('Tax Deadlines');
 
 ?>
+
+<!-- ==================================================
+     PAGE HEADER
+================================================== -->
 
 <div class="leads-page-header">
 
@@ -69,7 +91,6 @@ page_header('Tax Deadlines');
         </div>
 
     </div>
-
 
     <div class="leads-header-right">
 
@@ -89,6 +110,10 @@ page_header('Tax Deadlines');
 
 </div>
 
+
+<!-- ==================================================
+     SESSION NOTIFICATION
+================================================== -->
 
 <?php if (!empty($_SESSION['deadline_message'])): ?>
 
@@ -113,7 +138,6 @@ page_header('Tax Deadlines');
 ================================================== -->
 
 <div class="deadline-summary-grid">
-
 
     <!-- TOTAL DEADLINES -->
 
@@ -222,7 +246,6 @@ page_header('Tax Deadlines');
 
     </div>
 
-
 </div>
 
 
@@ -230,7 +253,7 @@ page_header('Tax Deadlines');
      DEADLINE REGISTER
 ================================================== -->
 
-<section class="leads-card">
+<section class="leads-card deadline-register-card">
 
     <div class="leads-card-header">
 
@@ -253,9 +276,11 @@ page_header('Tax Deadlines');
     </div>
 
 
+    <!-- DEADLINE TABLE -->
+
     <div class="leads-table-wrapper">
 
-        <table class="leads-table">
+        <table class="leads-table deadline-table">
 
             <thead>
 
@@ -282,35 +307,67 @@ page_header('Tax Deadlines');
 
                     <tr>
 
+                        <!-- CLIENT -->
+
                         <td>
-                            <?= h($row['company_name']) ?>
+                            <span class="deadline-client-name">
+                                <?= h($row['company_name'] ?? 'Unknown Client') ?>
+                            </span>
                         </td>
+
+
+                        <!-- MILESTONE -->
 
                         <td>
                             <?= h($row['milestone_type']) ?>
                         </td>
 
+
+                        <!-- ENGAGEMENT -->
+
                         <td>
                             <?= h($row['engagement_name'] ?? '-') ?>
                         </td>
 
+
+                        <!-- DUE DATE -->
+
                         <td>
-                            <?= h($row['due_date']) ?>
+                            <span class="deadline-date">
+                                <?= h($row['due_date']) ?>
+                            </span>
                         </td>
+
+
+                        <!-- ASSIGNED STAFF -->
 
                         <td>
                             <?= h($row['full_name'] ?? 'Unassigned') ?>
                         </td>
 
+
+                        <!-- STATUS -->
+
                         <td>
 
-                            <span class="deadline-status-badge <?= h(strtolower($row['status'])) ?>">
+                            <?php
+
+                            $statusClass = strtolower(
+                                preg_replace('/[^a-zA-Z0-9]+/', '-', $row['status'])
+                            );
+
+                            ?>
+
+                            <span class="deadline-status-badge <?= h($statusClass) ?>">
 
                                 <?= h($row['status']) ?>
 
                             </span>
 
                         </td>
+
+
+                        <!-- ACTIONS -->
 
                         <td>
 
@@ -347,9 +404,25 @@ page_header('Tax Deadlines');
 
                 <tr>
 
-                    <td colspan="7" class="deadline-empty">
+                    <td colspan="7">
 
-                        No deadlines available.
+                        <div class="deadline-empty">
+
+                            <div class="deadline-empty-icon">
+                                ▤
+                            </div>
+
+                            <h3>No Deadlines Found</h3>
+
+                            <p>
+                                There are currently no registered tax deadlines.
+                            </p>
+
+                            <a href="add_deadline.php" class="btn btn-primary">
+                                + Add First Deadline
+                            </a>
+
+                        </div>
 
                     </td>
 

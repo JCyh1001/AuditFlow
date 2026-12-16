@@ -21,6 +21,10 @@ if (!$d) {
 
 $error = '';
 
+$ref = $d['evidence_ref_no'] ?? '';
+$path = $d['evidence_file_path'] ?? '';
+$notes = $d['completion_notes'] ?? '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $ref = trim($_POST['evidence_ref_no'] ?? '');
@@ -59,13 +63,38 @@ page_header('Complete Deadline');
 
 ?>
 
-<section class="panel">
+<section class="panel deadline-form-panel">
 
-    <h2><?= h($d['milestone_type']) ?></h2>
+    <div class="deadline-form-header">
 
-    <p class="muted">
-        Due Date: <?= h($d['due_date']) ?>
-    </p>
+        <div>
+            <h2>Complete Deadline</h2>
+
+            <p>
+                Record the completion evidence and notes for this deadline.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="deadline-summary">
+
+        <div class="deadline-summary-item">
+            <span>Milestone</span>
+            <strong><?= h($d['milestone_type']) ?></strong>
+        </div>
+
+        <div class="deadline-summary-item">
+            <span>Due Date</span>
+            <strong><?= h($d['due_date']) ?></strong>
+        </div>
+
+        <div class="deadline-summary-item">
+            <span>Current Status</span>
+            <strong><?= h($d['status']) ?></strong>
+        </div>
+
+    </div>
 
     <?php if ($error): ?>
 
@@ -84,7 +113,9 @@ page_header('Complete Deadline');
             <input
                 type="text"
                 name="evidence_ref_no"
-                value="<?= h($d['evidence_ref_no']) ?>"
+                maxlength="100"
+                value="<?= h($ref) ?>"
+                placeholder="Enter evidence reference number"
             >
 
         </div>
@@ -96,7 +127,8 @@ page_header('Complete Deadline');
             <input
                 type="text"
                 name="evidence_file_path"
-                value="<?= h($d['evidence_file_path']) ?>"
+                value="<?= h($path) ?>"
+                placeholder="Enter evidence file path"
             >
 
         </div>
@@ -105,13 +137,17 @@ page_header('Complete Deadline');
 
             <label>Completion Notes</label>
 
-            <textarea name="completion_notes"><?= h($d['completion_notes']) ?></textarea>
+            <textarea
+                name="completion_notes"
+                rows="5"
+                placeholder="Enter additional completion notes..."
+            ><?= h($notes) ?></textarea>
 
         </div>
 
         <div class="field full actions">
 
-            <button class="btn">
+            <button type="submit" class="btn">
                 Confirm Completion
             </button>
 

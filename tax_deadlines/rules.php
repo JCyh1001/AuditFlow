@@ -12,13 +12,22 @@ page_header('CP204 Prototype Rules');
 
 ?>
 
+<!-- ==================================================
+     PAGE HEADER
+================================================== -->
+
 <div class="leads-page-header">
 
     <div class="leads-header-left">
 
         <div class="leads-heading">
+
             <h2>CP204 Rules</h2>
-            <p>View the configured tax milestone rules used by AuditFlow.</p>
+
+            <p>
+                View the configured tax milestone rules used by AuditFlow.
+            </p>
+
         </div>
 
     </div>
@@ -34,11 +43,10 @@ page_header('CP204 Prototype Rules');
 </div>
 
 
-<div class="rules-information">
+<!-- ==================================================
+     PROTOTYPE INFORMATION
+================================================== -->
 
-    <div class="rules-information-title">
-        Prototype Configuration
-    </div>
 
     <p>
         These rules are demonstration configurations for the AuditFlow
@@ -48,11 +56,20 @@ page_header('CP204 Prototype Rules');
 </div>
 
 
+<!-- ==================================================
+     RULES SECTION
+================================================== -->
+
 <div class="rules-section-heading">
 
     <div>
+
         <h2>Configured Rules</h2>
-        <p>Review each configured milestone and its reminder settings.</p>
+
+        <p>
+            Review each configured milestone and its reminder settings.
+        </p>
+
     </div>
 
     <span class="rules-count">
@@ -61,6 +78,10 @@ page_header('CP204 Prototype Rules');
 
 </div>
 
+
+<!-- ==================================================
+     RULE CARDS - 2 X 2 GRID
+================================================== -->
 
 <div class="rules-grid">
 
@@ -71,6 +92,8 @@ page_header('CP204 Prototype Rules');
         <?php while ($r = $rules->fetch_assoc()): ?>
 
             <div class="rules-large-card">
+
+                <!-- CARD HEADER -->
 
                 <div class="rules-card-top">
 
@@ -85,6 +108,8 @@ page_header('CP204 Prototype Rules');
                 </div>
 
 
+                <!-- RULE TITLE -->
+
                 <div class="rules-card-title">
 
                     <h3>
@@ -96,6 +121,8 @@ page_header('CP204 Prototype Rules');
 
                 <div class="rules-card-divider"></div>
 
+
+                <!-- RULE DETAILS -->
 
                 <div class="rules-detail-grid">
 
@@ -140,6 +167,8 @@ page_header('CP204 Prototype Rules');
                 </div>
 
 
+                <!-- DISCLAIMER -->
+
                 <div class="rules-card-note">
 
                     <span class="rules-note-label">
@@ -169,22 +198,34 @@ page_header('CP204 Prototype Rules');
 </div>
 
 
+<!-- ==================================================
+     GENERATE DEADLINES
+================================================== -->
+
 <section class="leads-card rules-generate-section">
 
     <div class="leads-card-header">
 
         <div>
+
             <h2>Generate Deadlines</h2>
 
             <p>
                 Generate prototype deadlines using the configured rules.
             </p>
+
         </div>
 
     </div>
 
 
-    <form method="POST" action="generate_deadlines.php" class="rules-generate-form">
+    <form
+        method="POST"
+        action="generate_deadlines.php"
+        class="rules-generate-form"
+    >
+
+        <!-- ENGAGEMENT -->
 
         <div class="field">
 
@@ -215,6 +256,8 @@ page_header('CP204 Prototype Rules');
         </div>
 
 
+        <!-- COMMENCEMENT DATE -->
+
         <div class="field">
 
             <label>Commencement Date</label>
@@ -227,6 +270,8 @@ page_header('CP204 Prototype Rules');
 
         </div>
 
+
+        <!-- ASSIGNED STAFF -->
 
         <div class="field">
 
@@ -241,6 +286,7 @@ page_header('CP204 Prototype Rules');
                 $staff = $conn->query("
                     SELECT staff_id, full_name
                     FROM staff
+                    ORDER BY full_name
                 ");
 
                 while ($s = $staff->fetch_assoc()):
@@ -257,6 +303,8 @@ page_header('CP204 Prototype Rules');
 
         </div>
 
+
+        <!-- GENERATE BUTTON -->
 
         <div class="rules-generate-action">
 

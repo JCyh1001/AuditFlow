@@ -20,18 +20,32 @@ if (!$d) {
 }
 
 $clients = $conn->query("
-    SELECT client_id, company_name FROM clients
+    SELECT client_id, company_name
+    FROM clients
+    ORDER BY company_name
 ");
 
 $staff = $conn->query("
-    SELECT staff_id, full_name FROM staff
+    SELECT staff_id, full_name
+    FROM staff
+    ORDER BY full_name
 ");
 
 $engagements = $conn->query("
-    SELECT engagement_id, engagement_name FROM engagements
+    SELECT engagement_id, engagement_name
+    FROM engagements
+    ORDER BY engagement_name
 ");
 
 $error = '';
+
+$client = (int)$d['client_id'];
+$eng = (int)($d['engagement_id'] ?? 0);
+$staffId = (int)($d['assigned_staff_id'] ?? 0);
+$milestone = $d['milestone_type'];
+$due = $d['due_date'];
+$comm = $d['commencement_date'] ?? '';
+$status = $d['status'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -47,6 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $comm = $_POST['commencement_date'] ?? '';
 
+    $statusInput = $_POST['status'] ?? '';
+
     if (
         $client < 1 ||
         $milestone === '' ||
@@ -58,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } else {
 
-        $status = ($_POST['status'] ?? '') === 'Completed'
+        $status = $statusInput === 'Completed'
             ? 'Completed'
             : ($due < date('Y-m-d') ? 'Overdue' : 'Upcoming');
 
@@ -105,7 +121,38 @@ page_header('Edit Deadline');
 
 ?>
 
-<section class="panel">
+<section class="panel deadline-form-panel">
+
+    <div class="deadline-form-header">
+
+        <div>
+            <h2>Edit Deadline</h2>
+
+            <p>
+                Update the deadline information, assignment and current status.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="deadline-summary">
+
+        <div class="deadline-summary-item">
+            <span>Deadline ID</span>
+            <strong>#<?= (int)$id ?></strong>
+        </div>
+
+        <div class="deadline-summary-item">
+            <span>Original Due Date</span>
+            <strong><?= h($d['due_date']) ?></strong>
+        </div>
+
+        <div class="deadline-summary-item">
+            <span>Current Status</span>
+            <strong><?= h($d['status']) ?></strong>
+        </div>
+
+    </div>
 
     <?php if ($error): ?>
 
@@ -119,15 +166,17 @@ page_header('Edit Deadline');
 
         <div class="field">
 
-            <label>Client</label>
+            <label>Client <span class="required">*</span></label>
 
             <select name="client_id" required>
+
+                <option value="">Select Client</option>
 
                 <?php while ($c = $clients->fetch_assoc()): ?>
 
                     <option
                         value="<?= (int)$c['client_id'] ?>"
-                        <?= (int)$d['client_id'] === (int)$c['client_id'] ? 'selected' : '' ?>
+                        <?= $client === (int)$c['client_id'] ? 'selected' : '' ?>
                     >
                         <?= h($c['company_name']) ?>
                     </option>
@@ -150,7 +199,7 @@ page_header('Edit Deadline');
 
                     <option
                         value="<?= (int)$e['engagement_id'] ?>"
-                        <?= (int)$d['engagement_id'] === (int)$e['engagement_id'] ? 'selected' : '' ?>
+                        <?= $eng === (int)$e['engagement_id'] ? 'selected' : '' ?>
                     >
                         <?= h($e['engagement_name']) ?>
                     </option>
@@ -163,11 +212,14 @@ page_header('Edit Deadline');
 
         <div class="field">
 
-            <label>Milestone</label>
+            <label>Milestone <span class="required">*</span></label>
 
             <input
+                type="text"
                 name="milestone_type"
-                value="<?= h($d['milestone_type']) ?>"
+                maxlength="100"
+                value="<?= h($milestone) ?>"
+                placeholder="Enter milestone name"
                 required
             >
 
@@ -175,12 +227,12 @@ page_header('Edit Deadline');
 
         <div class="field">
 
-            <label>Due Date</label>
+            <label>Due Date <span class="required">*</span></label>
 
             <input
                 type="date"
                 name="due_date"
-                value="<?= h($d['due_date']) ?>"
+                value="<?= h($due) ?>"
                 required
             >
 
@@ -198,7 +250,7 @@ page_header('Edit Deadline');
 
                     <option
                         value="<?= (int)$s['staff_id'] ?>"
-                        <?= (int)$d['assigned_staff_id'] === (int)$s['staff_id'] ? 'selected' : '' ?>
+                        <?= $staffId === (int)$s['staff_id'] ? 'selected' : '' ?>
                     >
                         <?= h($s['full_name']) ?>
                     </option>
@@ -216,7 +268,7 @@ page_header('Edit Deadline');
             <input
                 type="date"
                 name="commencement_date"
-                value="<?= h($d['commencement_date']) ?>"
+                value="<?= h($comm) ?>"
             >
 
         </div>
@@ -227,13 +279,13 @@ page_header('Edit Deadline');
 
             <select name="status">
 
-                <?php foreach (['Upcoming', 'Overdue', 'Completed'] as $status): ?>
+                <?php foreach (['Upcoming', 'Overdue', 'Completed'] as $statusOption): ?>
 
                     <option
-                        value="<?= h($status) ?>"
-                        <?= $d['status'] === $status ? 'selected' : '' ?>
+                        value="<?= h($statusOption) ?>"
+                        <?= $status === $statusOption ? 'selected' : '' ?>
                     >
-                        <?= h($status) ?>
+                        <?= h($statusOption) ?>
                     </option>
 
                 <?php endforeach; ?>
@@ -244,7 +296,9 @@ page_header('Edit Deadline');
 
         <div class="field full actions">
 
-            <button class="btn">Update Deadline</button>
+            <button type="submit" class="btn">
+                Update Deadline
+            </button>
 
             <a href="index.php" class="btn btn-light">
                 Cancel

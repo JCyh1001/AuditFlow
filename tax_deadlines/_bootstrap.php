@@ -55,45 +55,70 @@ function page_header($title) {
 
     <body>
 
+    <!-- Sidebar -->
     <div class="sidebar">
 
-        <div class="logo">AuditFlow</div>
+    <div class="logo">
+        AuditFlow
+    </div>
 
-        <div class="logo-sub">
-            Audit &amp; Tax Management System
+    <div class="logo-sub">
+        Audit & Tax Management System
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">
+            Main Menu
         </div>
 
-        <div class="menu">
+        <a href="../index.php">
+            ▦ Dashboard
+        </a>
 
-            <div class="menu-title">MAIN MENU</div>
+        <a href="../clients/leads.php">
+            ♧ Leads
+        </a>
 
-            <a href="../index.php">Dashboard</a>
+        <a href="../clients/clients.php">
+            ▣ Clients
+        </a>
 
-            <a href="../clients/leads.php">Leads</a>
-
-            <a href="../clients/clients.php">Clients</a>
-
-            <a href="../engagements/edit_engagement.php">Engagements</a>
-
-            <a href="../staff_planner/planner.php">Staff Planning</a>
-
-            <a href="../timesheets/timesheets.php">Timesheets</a>
-
-            <a href="index.php" class="active">Tax Deadlines</a>
-
+        <div class="menu-title">
+            Management
         </div>
+
+        <a href="engagements.php">
+            ▤ Engagements
+        </a>
+
+        <a href="../staff_planner/planner.php">
+            ♙ Staff Planning
+        </a>
+
+        <a href="../timesheets/timesheets.php">
+            ◷ Timesheets
+        </a>
+
+        <a href="../tax_deadlines/index.php"class="active">
+            ▣ Tax Deadlines
+        </a>
 
     </div>
 
+</div>
+    </div>
+
+
+    <!-- Main Content -->
     <main class="main">
 
+        <!-- Topbar -->
         <div class="topbar">
 
             <div class="leads-topbar-heading">
 
                 <h1><?= h($title) ?></h1>
-
-                <p>Dashboard / Tax Deadlines / <?= h($title) ?></p>
 
             </div>
 
@@ -114,6 +139,7 @@ function page_header($title) {
     <?php
 }
 
+
 function refresh_deadline_status() {
 
     global $conn;
@@ -133,6 +159,7 @@ function refresh_deadline_status() {
         WHERE status <> 'Completed'
     ");
 }
+
 
 function page_footer() {
 

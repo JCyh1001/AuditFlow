@@ -25,15 +25,10 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $client = (int)($_POST['client_id'] ?? 0);
-
     $engagement = (int)($_POST['engagement_id'] ?? 0);
-
     $staffId = (int)($_POST['assigned_staff_id'] ?? 0);
-
     $milestone = trim($_POST['milestone_type'] ?? '');
-
     $due = $_POST['due_date'] ?? '';
-
     $comm = $_POST['commencement_date'] ?? null;
 
     if (
@@ -62,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 commencement_date,
                 status
             )
-
             VALUES (?, NULLIF(?,0), ?, ?, NULLIF(?,0), NULLIF(?,''), ?)
         ");
 
@@ -93,7 +87,16 @@ page_header('Add Deadline');
 
 ?>
 
-<section class="panel">
+<section class="panel deadline-form-panel">
+
+    <div class="deadline-form-header">
+
+        <div>
+            <h2>Add New Deadline</h2>
+            <p>Create and assign a tax deadline for a client.</p>
+        </div>
+
+    </div>
 
     <?php if ($error): ?>
 
@@ -107,7 +110,7 @@ page_header('Add Deadline');
 
         <div class="field">
 
-            <label>Client *</label>
+            <label>Client <span class="required">*</span></label>
 
             <select name="client_id" required>
 
@@ -115,7 +118,10 @@ page_header('Add Deadline');
 
                 <?php while ($c = $clients->fetch_assoc()): ?>
 
-                    <option value="<?= (int)$c['client_id'] ?>">
+                    <option
+                        value="<?= (int)$c['client_id'] ?>"
+                        <?= (($_POST['client_id'] ?? '') == $c['client_id']) ? 'selected' : '' ?>
+                    >
                         <?= h($c['company_name']) ?>
                     </option>
 
@@ -135,7 +141,10 @@ page_header('Add Deadline');
 
                 <?php while ($e = $engagements->fetch_assoc()): ?>
 
-                    <option value="<?= (int)$e['engagement_id'] ?>">
+                    <option
+                        value="<?= (int)$e['engagement_id'] ?>"
+                        <?= (($_POST['engagement_id'] ?? '0') == $e['engagement_id']) ? 'selected' : '' ?>
+                    >
                         <?= h($e['engagement_name']) ?>
                     </option>
 
@@ -147,12 +156,14 @@ page_header('Add Deadline');
 
         <div class="field">
 
-            <label>Milestone *</label>
+            <label>Milestone <span class="required">*</span></label>
 
             <input
                 type="text"
                 name="milestone_type"
                 maxlength="100"
+                placeholder="Enter milestone name"
+                value="<?= h($_POST['milestone_type'] ?? '') ?>"
                 required
             >
 
@@ -160,11 +171,12 @@ page_header('Add Deadline');
 
         <div class="field">
 
-            <label>Due Date *</label>
+            <label>Due Date <span class="required">*</span></label>
 
             <input
                 type="date"
                 name="due_date"
+                value="<?= h($_POST['due_date'] ?? '') ?>"
                 required
             >
 
@@ -180,7 +192,10 @@ page_header('Add Deadline');
 
                 <?php while ($s = $staff->fetch_assoc()): ?>
 
-                    <option value="<?= (int)$s['staff_id'] ?>">
+                    <option
+                        value="<?= (int)$s['staff_id'] ?>"
+                        <?= (($_POST['assigned_staff_id'] ?? '0') == $s['staff_id']) ? 'selected' : '' ?>
+                    >
                         <?= h($s['full_name']) ?>
                     </option>
 
@@ -194,13 +209,19 @@ page_header('Add Deadline');
 
             <label>Commencement Date</label>
 
-            <input type="date" name="commencement_date">
+            <input
+                type="date"
+                name="commencement_date"
+                value="<?= h($_POST['commencement_date'] ?? '') ?>"
+            >
 
         </div>
 
         <div class="field full actions">
 
-            <button class="btn">Save Deadline</button>
+            <button type="submit" class="btn">
+                Save Deadline
+            </button>
 
             <a href="index.php" class="btn btn-light">
                 Cancel

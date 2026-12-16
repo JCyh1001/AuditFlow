@@ -2695,3 +2695,408 @@ input[type="submit"]:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
 }
+/* ========================================
+   TAX DEADLINES - ADD / EDIT FORM
+======================================== */
+
+.deadline-form-panel {
+    padding: 28px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(23, 43, 77, 0.06);
+}
+
+.deadline-form-header {
+    margin-bottom: 25px;
+}
+
+.deadline-form-header h2 {
+    margin: 0 0 7px;
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.deadline-form-header p {
+    margin: 0;
+    color: #7a869a;
+    font-size: 13px;
+}
+
+.deadline-form-panel .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.deadline-form-panel .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.deadline-form-panel .field label {
+    color: #344563;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.deadline-form-panel .required {
+    color: #de350b;
+}
+
+.deadline-form-panel input,
+.deadline-form-panel select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dfe1e6;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.deadline-form-panel input:focus,
+.deadline-form-panel select:focus {
+    border-color: #4267a5;
+    box-shadow: 0 0 0 3px rgba(66, 103, 165, 0.12);
+}
+
+.deadline-form-panel .field.full {
+    grid-column: 1 / -1;
+}
+
+.deadline-form-panel .actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.deadline-form-panel .actions .btn {
+    min-height: 40px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #29466f;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.deadline-form-panel .actions .btn:hover {
+    background: #172b4d;
+    transform: translateY(-1px);
+}
+
+.deadline-form-panel .actions .btn-light {
+    background: #f1f3f7;
+    color: #344563;
+}
+
+.deadline-form-panel .actions .btn-light:hover {
+    background: #e4e8ef;
+}
+
+@media (max-width: 768px) {
+    .deadline-form-panel .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deadline-form-panel .field.full {
+        grid-column: auto;
+    }
+
+    .deadline-form-panel {
+        padding: 20px;
+    }
+}/* =========================================
+   COMPLETE DEADLINE
+========================================= */
+
+.deadline-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+    padding: 18px;
+    background: #f7f9fc;
+    border: 1px solid #e8edf4;
+    border-radius: 10px;
+}
+
+.deadline-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.deadline-summary-item span {
+    color: #7b8798;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.deadline-summary-item strong {
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+
+    .deadline-summary {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+}
+/* =========================================
+   TAX DEADLINES - CP204 RULES
+========================================= */
+
+/* Rules Section Heading */
+.rules-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 18px;
+    gap: 16px;
+}
+
+.rules-section-heading h2 {
+    margin: 0 0 6px;
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rules-section-heading p {
+    margin: 0;
+    color: #7a869a;
+    font-size: 13px;
+}
+
+.rules-count {
+    padding: 7px 13px;
+    background: #eaf0f8;
+    color: #29466f;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Rules Grid - 2 x 2 */
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+    margin-bottom: 30px;
+}
+
+/* Individual Rule Card */
+.rules-large-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rules-large-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(23, 43, 77, 0.09);
+}
+
+/* Card Header */
+.rules-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.rules-card-number {
+    padding: 6px 10px;
+    background: #172b4d;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.rules-card-code {
+    color: #7a869a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Card Title */
+.rules-card-title h3 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.rules-card-divider {
+    height: 1px;
+    background: #edf0f4;
+    margin: 18px 0;
+}
+
+/* Rule Details */
+.rules-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.rules-detail-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 76px;
+    padding: 13px 15px;
+    background: #f5f7fa;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+}
+
+.rules-detail-label {
+    margin-bottom: 8px;
+    color: #7a869a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rules-detail-item strong {
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.rules-reminder-item {
+    grid-column: 1 / -1;
+    min-height: 65px;
+}
+
+/* Disclaimer */
+.rules-card-note {
+    margin-top: 18px;
+    padding: 13px 15px;
+    background: #fff8e8;
+    border-left: 3px solid #e5a93d;
+    border-radius: 5px;
+}
+
+.rules-note-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #9a6b16;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rules-card-note p {
+    margin: 0;
+    color: #78633d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Empty State */
+.rules-empty {
+    grid-column: 1 / -1;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    color: #7a869a;
+    text-align: center;
+}
+
+/* Generate Deadlines */
+.rules-generate-section {
+    margin-top: 30px;
+}
+
+.rules-generate-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+    padding: 22px;
+}
+
+.rules-generate-form .field {
+    min-width: 0;
+}
+
+.rules-generate-action {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-generate-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .rules-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .rules-large-card {
+        padding: 18px;
+    }
+
+    .rules-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-reminder-item {
+        grid-column: auto;
+    }
+
+    .rules-generate-form {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .rules-generate-action {
+        grid-column: auto;
+    }
+
+    .rules-generate-action .btn {
+        width: 100%;
+    }
+}
