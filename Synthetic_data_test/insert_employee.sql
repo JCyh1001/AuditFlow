@@ -1,4 +1,6 @@
 
+USE auditflow_db;
+
 INSERT IGNORE INTO staff
 (full_name, email, position, weekly_capacity, status)
 VALUES
