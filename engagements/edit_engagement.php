@@ -455,7 +455,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <a href="../tax_deadlines/index.php">
             ▣ Tax Deadlines
-            <span class="coming-soon">Soon</span>
         </a>
 
     </div>
